@@ -9,7 +9,7 @@ export type Page = { slug: string; image: string; title: string; description: st
 const ORIGIN = "https://chess-animals.com";
 
 export const PAGES = {
-	land: { slug: "", image: "og.png", title: "Chess Animals", description: en.roster.lead },
+	animals: { slug: "", image: "og.png", title: "Chess Animals", description: en.roster.lead },
 	monsters: {
 		slug: "monsters",
 		image: "og-monsters.png",

@@ -23,7 +23,7 @@ describe("the monsters roster", () => {
 		expect(temperatures).toEqual(temperatures.toSorted((a, b) => b - a));
 	});
 
-	it("keeps its animals off the land roster, which the arena rates", () => {
+	it("keeps its animals off the animal roster, which the arena rates", () => {
 		for (const animal of MONSTERS) expect(ROSTER_BY_ID.has(animal.definition.id)).toBe(false);
 	});
 

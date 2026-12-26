@@ -25,7 +25,7 @@ paper.pdf       Elo World, the design's source
 
 | Module  | What it does                                                                               |
 | ------- | ------------------------------------------------------------------------------------------ |
-| `bots`  | the two rosters — land and monsters (`roster/*.ts`, plain data) — a page for each          |
+| `bots`  | the two rosters — animals and monsters (`roster/*.ts`, plain data) — a page for each       |
 | `game`  | `/play` — human vs bot, bot vs bot, the move list with history, PGN copy, the speech panel |
 | `board` | the chessground wrapper, orientation, legal dests, the promotion picker                    |
 | `about` | `/about` — a short prose page: how the bots work, the paper it comes from, credit          |
@@ -36,7 +36,7 @@ no place in the shipped app. The rating and scheduler math it drives lives in `s
 thin Node shell (run with `tsx`) over a `worker_threads` pool. `npm run arena` rates the whole
 roster over the paired opening set, printing the rating table and cross-table and writing
 `arena-results.json`; the same `--seed=` reproduces it exactly, and the result cache means a new
-bot only replays its own games. A game with a land animal in it is keyed on the `engine.wasm`
+bot only replays its own games. A game with an animal in it is keyed on the `engine.wasm`
 build, so a rebuilt engine replays those once; a game between two monsters never calls the
 engine, and survives it. It also writes the site's numbers, `src/modules/bots/roster/points.json`,
 committed: the fitted ratings shifted by a fixed offset and rounded to tens (`toPoints`).
@@ -182,16 +182,16 @@ of its own, so a game replays from its seed. The thirteen weakest differ in temp
 top three play one line and differ in how many nodes they search, the Dragon furthest. Where each
 sits is set by [METHOD.md](./METHOD.md#two-rosters-overlapping).
 
-The engine is the land engine with a `go` that asks Stockfish instead, so the play view cannot
+The engine is the animal engine with a `go` that asks Stockfish instead, so the play view cannot
 tell them apart; its answers are promises, because Stockfish is a process. In the browser the
 worker starts Stockfish as a second worker from `public/stockfish/` — the vendored 1.8 MB
-lite single-threaded build, fetched by the first monster that plays, never by the land roster —
+lite single-threaded build, fetched by the first monster that plays, never by the animal roster —
 and Chess960 notation is switched on so castling is king-takes-rook in both engines. Outside a browser
 `createProcessTransport` runs the same script as a child process, started on the first line sent.
 The arena plays monsters through `createMover`, which makes the same pick from a game's own
 random stream and is why `runGame` is async; each game worker owns one Stockfish, cleared per game,
 and the result cache keys a game with a monster in it on the Stockfish build too. The sixteen
-are rated in the same table as the land roster.
+are rated in the same table as the animal roster.
 
 `useTheme` in `shared/ui` lets a view pick the monsters' night theme (violet squares, a slime-green
 highlight, a purple button), and the layout paints the document with it — on `/monsters` and on
@@ -223,7 +223,7 @@ Every line is recorded with ElevenLabs `eleven_v3` into `public/voice/{en,ru}/<i
 
 ## App shell
 
-`vue-router` with the locale in the path, `/:locale(ru|en)/…` over the land roster,
+`vue-router` with the locale in the path, `/:locale(ru|en)/…` over the animal roster,
 `/monsters`, `/bots/:id`, `/play`, `/about`. Anything without a known locale prefix is re-entered under the
 reader's own locale rather than 404ing; a path that still matches nothing falls back to that
 locale's root, which keeps a typo like `/xx/play` from redirecting onto itself forever.

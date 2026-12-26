@@ -2,7 +2,7 @@
 const PAPER_URL = "http://tom7.org/chess/";
 const SOURCE_URL = "https://github.com/dragunovartem99/chess-animals";
 
-const ROSTERS = ["land", "monsters"] as const;
+const ROSTERS = ["animals", "monsters"] as const;
 
 // The engines the site ships as they are, each under its own licence: the licence asks that
 // anyone who gets the program can find its source, so each is linked, with the licence text that

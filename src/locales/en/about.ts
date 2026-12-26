@@ -4,8 +4,8 @@ export default {
 	bots: {
 		title: "How the bots work",
 		body: "The bots come in two rosters, and each runs on its own engine:",
-		land: {
-			name: "Land animals",
+		animals: {
+			name: "Animals",
 			text: "one small engine written for this site. A move is scored as the dot product of a feature vector describing the position and a weight vector unique to each animal.",
 		},
 		monsters: {

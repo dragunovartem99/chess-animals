@@ -17,8 +17,8 @@ function fileDigest(url: URL): string {
 	return digest;
 }
 
-// A land animal plays our engine's search; a monster asks Stockfish instead.
-const isLand = (bot: GameSpec["white"]): boolean => !bot.stockfish;
+// An animal bot plays our engine's search; a monster asks Stockfish instead.
+const isAnimalBot = (bot: GameSpec["white"]): boolean => !bot.stockfish;
 
 // A stable JSON string: object keys sorted at every level, so two specs that differ only in
 // property order hash the same.
@@ -50,21 +50,22 @@ export function gameKey(spec: GameSpec): string {
 		plyLimit: spec.plyLimit,
 		adjudication: spec.adjudication,
 		// Only a game with a monster in it was played by Stockfish, so only its key moves when
-		// the build does: the land games' rows stay where they are.
+		// the build does: the animal games' rows stay where they are.
 		stockfish:
 			spec.white.stockfish || spec.black.stockfish
 				? fileDigest(STOCKFISH_WASM_URL)
 				: undefined,
-		// And our own engine: only a land animal searches with it. A game between two monsters
+		// And our own engine: only an animal bot searches with it. A game between two monsters
 		// never calls it, so an engine rebuild keeps those rows in the cache.
-		engine: isLand(spec.white) || isLand(spec.black) ? fileDigest(ENGINE_URL) : undefined,
+		engine:
+			isAnimalBot(spec.white) || isAnimalBot(spec.black) ? fileDigest(ENGINE_URL) : undefined,
 	});
 	const digest = createHash("sha256").update(payload).digest("hex");
 	digests.set(spec, digest);
 	return digest;
 }
 
-// Retuning one bot replays only its games. A land animal's key holds the engine build, so a rebuild
+// Retuning one bot replays only its games. An animal bot's key holds the engine build, so a rebuild
 // replays those — one slow run, never a stale result.
 export function createGameCache({ dir: parent }: { dir: string }): {
 	get: (spec: GameSpec) => GameReport | undefined;

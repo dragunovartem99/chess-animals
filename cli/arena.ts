@@ -73,7 +73,7 @@ if (!labOnly) {
 			.filter((player) => !player.id.startsWith("lab-"))
 			.map((player) => [player.id, player.rating])
 	);
-	// Land stays as measured — each land animal is its own idea, not a rung on a knob.
+	// Animals stay as measured — each animal is its own idea, not a rung on a knob.
 	const monsters = smoothLadder({
 		players: result.rating.players,
 		ladder: MONSTERS.map(({ definition }) => definition.id),

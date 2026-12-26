@@ -24,8 +24,8 @@ own stated weaknesses as its design constraints:
 
 ## One mechanism for every bot
 
-The central design choice: **every land animal, serious or silly, is the same code path.** A
-move's score is a dot product. (The monsters are Stockfish; they carry no weights, and serve as
+The central design choice: **every animal in the main roster, serious or silly, is the same code
+path.** A move's score is a dot product. (The monsters are Stockfish; they carry no weights, and serve as
 the scale's top.)
 
 ```ts
@@ -123,13 +123,13 @@ so their roster is a ladder. Their points come from one straight line fitted ove
 weighted by each rating's precision: an animal's number draws on the games of all sixteen, and
 noise can't put a cooler monster below a hotter one. The line assumes the rungs are even, so the
 arena prints any animal more than 2.5 standard errors off it — a knob no longer sitting where the
-ladder says. Land stays as measured: each land animal is its own idea, not a rung.
+ladder says. Animals stay as measured: each animal is its own idea, not a rung.
 
 ## Two rosters, overlapping
 
-Land is the weaker roster and the monsters the stronger, and the monsters' bottom reaches below
-land's top (Tiger) so a player who outgrows land finds a monster already at that level. Land is
-never moved to fit a ladder: each land animal is an idea, not a strength setting.
+Animals are the weaker roster and the monsters the stronger, and the monsters' bottom reaches below
+the animals' top (Tiger) so a player who outgrows them finds a monster already at that level. The
+animal roster is never moved to fit a ladder: each animal is an idea, not a strength setting.
 
 Inside the monsters the rungs sit evenly apart, read off a measured curve rather than an evenly
 spaced knob: temperature matters in ratios, not steps. Temperature stops at zero, so the top three
@@ -156,11 +156,11 @@ On top of that, **adaptive pairing** rather than a full round robin: play the pa
 most reduces rating uncertainty — close ratings, wide intervals — and stop once the ordering has
 held for two refits in a row.
 
-**Where the time goes.** A Stockfish move costs ~7 ms and a land move ~1: a full run replays only
+**Where the time goes.** A Stockfish move costs ~7 ms and an animal move ~1: a full run replays only
 what the cache or a rebuild invalidates. Measured and dropped:
 
 - **Judging the stop on the smoothed order** — overlapping rosters keep swapping across roster
-  lines, so it played more games, not fewer. Land is what settles last.
+  lines, so it played more games, not fewer. The animals settle last.
 
 ## How we know it works
 

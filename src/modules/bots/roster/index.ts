@@ -55,7 +55,7 @@ export const ROSTER: Animal[] = [
 
 export const ROSTER_BY_ID = new Map(ROSTER.map((animal) => [animal.definition.id, animal]));
 
-// Stockfish alone, softened; kept apart so `ROSTER` stays the land order. Weakest first, each `t`
+// Stockfish alone, softened; kept apart so `ROSTER` stays the animal order. Weakest first, each `t`
 // read off the arena's curve (METHOD.md, "Three rosters").
 export const MONSTERS: Animal[] = [
 	CLOWN,

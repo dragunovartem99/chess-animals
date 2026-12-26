@@ -3,7 +3,7 @@
 What the bench in [`cli/lab.ts`](./cli/lab.ts) says about weights today. This file is the current
 state, not a log: when a re-run changes a number, overwrite it.
 
-It covers the land animals only. The monsters carry no weights — only a Stockfish temperature and
+It covers the animals only. The monsters carry no weights — only a Stockfish temperature and
 node budget — and the arena places them directly; see their comments in
 `src/modules/bots/roster/`.
 
@@ -97,7 +97,7 @@ in its own run. Sorted by d3 + q. d1–d3 runs carry ±35–70; d3 + q runs ±90
 | d3     | `offeredMaterial` −20 + `mobility` 5                   | +267 |
 | d3 + q | `centralization` 8 + `space` 6 + `passedPawnPush` 24   |  top |
 
-## The land roster
+## The animal roster
 
 Every idea animal leads with a feature no other animal reads, chosen to fit how it plays.
 Partners may repeat, but no two animals share a full weight set. Three overlaps are deliberate:

@@ -24,11 +24,11 @@ describe("pageShell", () => {
 	});
 
 	it("leaves the root shell as index.html already has it", () => {
-		expect(pageShell({ html, page: PAGES.land })).toBe(html);
+		expect(pageShell({ html, page: PAGES.animals })).toBe(html);
 	});
 
 	it("fails loudly on a shell missing a tag it would set", () => {
-		expect(() => pageShell({ html: "<title>x</title>", page: PAGES.land })).toThrow(
+		expect(() => pageShell({ html: "<title>x</title>", page: PAGES.animals })).toThrow(
 			/no <meta>/u
 		);
 	});

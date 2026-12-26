@@ -4,8 +4,8 @@ import { botCost, takeCostliest } from "..";
 import type { GameSpec } from "..";
 import type { BotDefinition } from "../../bots";
 
-const land: BotDefinition = {
-	id: "land",
+const animal: BotDefinition = {
+	id: "animal",
 	search: { depth: 3, quiescence: true },
 	weights: {},
 };
@@ -25,19 +25,19 @@ const spec = (white: BotDefinition, black: BotDefinition): GameSpec => ({
 
 describe("botCost", () => {
 	it("orders stockfish over the engine at any depth", () => {
-		expect(botCost(monster)).toBeGreaterThan(botCost(land));
+		expect(botCost(monster)).toBeGreaterThan(botCost(animal));
 	});
 });
 
 describe("takeCostliest", () => {
 	it("takes the dearest side's game first, the earliest among equals", () => {
 		const queue = [
-			{ spec: spec(land, land), tag: "ll" },
-			{ spec: spec(monster, land), tag: "ml" },
-			{ spec: spec(land, monster), tag: "lm" },
+			{ spec: spec(animal, animal), tag: "aa" },
+			{ spec: spec(monster, animal), tag: "ma" },
+			{ spec: spec(animal, monster), tag: "am" },
 		];
 		const order = Array.from({ length: 3 }, () => takeCostliest(queue)?.tag);
-		expect(order).toEqual(["ml", "lm", "ll"]);
+		expect(order).toEqual(["ma", "am", "aa"]);
 		expect(queue).toEqual([]);
 	});
 
