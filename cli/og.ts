@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import en from "@/locales/en";
-import { MONSTERS, ROSTER, UNDERWATER } from "@/modules/bots/roster";
+import { MONSTERS, ROSTER } from "@/modules/bots/roster";
 import type { Animal } from "@/modules/bots/roster";
 
 import { emojiUri } from "./og/emoji";
@@ -11,7 +11,6 @@ import { loadPieceUris } from "./og/pieces";
 import { renderOg } from "./og/render";
 import { FOREST } from "./og/worlds/forest";
 import { NIGHT } from "./og/worlds/night";
-import { SEA } from "./og/worlds/sea";
 import { PAGES } from "./pages";
 import type { Page } from "./pages";
 
@@ -21,7 +20,6 @@ import type { Page } from "./pages";
 
 const CARDS: { page: Page; animals: Animal[]; world: World }[] = [
 	{ page: PAGES.land, animals: ROSTER, world: FOREST },
-	{ page: PAGES.underwater, animals: UNDERWATER, world: SEA },
 	{ page: PAGES.monsters, animals: MONSTERS, world: NIGHT },
 ];
 

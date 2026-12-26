@@ -2,7 +2,7 @@ import { rmSync } from "node:fs";
 import path from "node:path";
 
 import { locales } from "@/locales";
-import { MONSTERS, ROSTER, UNDERWATER } from "@/modules/bots/roster";
+import { MONSTERS, ROSTER } from "@/modules/bots/roster";
 
 import { CAST, recast } from "./voice/casting";
 import { describe } from "./voice/describe";
@@ -19,7 +19,7 @@ if (!CAST[id] || !found)
 	throw new Error(`no preview ${n} of ${id}: run npm run voice:design -- ${id}`);
 const preview = found;
 
-const rosters = { land: ROSTER, underwater: UNDERWATER, monsters: MONSTERS };
+const rosters = { land: ROSTER, monsters: MONSTERS };
 const roster = Object.entries(rosters).find(([, animals]) =>
 	animals.some((animal) => animal.definition.id === id)
 )?.[0];

@@ -7,29 +7,16 @@ import { seedState } from "../engine";
 import type { GoSearch } from "../engine";
 import { createMover } from "../monsters";
 import type { Stockfish } from "../monsters";
-import { withMaia } from "../underwater";
-import type { MaiaSession } from "../underwater";
 import { createAdjudicator, DEFAULT_ADJUDICATION } from "./adjudicate";
 import { gameEnd } from "./gameEnd";
 import type { GameReport, GameSpec } from "./types";
-
-// Maia in front of the land and monster mover, so an underwater animal asks the model instead.
-const moverFor = ({
-	goSearch,
-	stockfish,
-	maia,
-}: {
-	goSearch: GoSearch;
-	stockfish?: Stockfish;
-	maia?: MaiaSession;
-}) => withMaia({ next: createMover({ goSearch, stockfish }), session: maia });
 
 // Everything a game carries from ply to ply. `keys` and `moves` are the same history twice over,
 // in the two forms that need it: exact FEN keys for the game-level threefold rule, and the moves
 // the wasm engine replays into its own Zobrist stack.
 type Table = {
 	spec: GameSpec;
-	move: ReturnType<typeof moverFor>;
+	move: ReturnType<typeof createMover>;
 	white: ReturnType<typeof compileBot>;
 	black: ReturnType<typeof compileBot>;
 	adjudicator: ReturnType<typeof createAdjudicator>;
@@ -59,7 +46,6 @@ async function play({
 		weights: bot.weights,
 		search: bot.search,
 		stockfish: bot.stockfish,
-		maia: bot.maia,
 		rngState,
 	});
 	// `gameStatus` has already ruled out mate and stalemate, so a missing move here would be a
@@ -78,14 +64,11 @@ export async function runGame({
 	spec,
 	goSearch,
 	stockfish,
-	maia,
 }: {
 	spec: GameSpec;
 	goSearch: GoSearch;
 	// Only a game with a monster in it asks for this.
 	stockfish?: Stockfish;
-	// Only a game with an underwater animal in it asks for this.
-	maia?: MaiaSession;
 }): Promise<GameReport> {
 	const white = compileBot(spec.white);
 	const black = compileBot(spec.black);
@@ -95,7 +78,7 @@ export async function runGame({
 
 	const table: Table = {
 		spec,
-		move: moverFor({ goSearch, stockfish, maia }),
+		move: createMover({ goSearch, stockfish }),
 		white,
 		black,
 		adjudicator: createAdjudicator(spec.adjudication ?? DEFAULT_ADJUDICATION),

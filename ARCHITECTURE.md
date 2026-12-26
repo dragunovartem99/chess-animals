@@ -17,18 +17,18 @@ engine/         the C search and evaluation, built to wasm and natively for test
 cli/            dev CLIs, run with tsx — the tournament runner (lab.ts stages
                 candidate bots for `arena -- --lab`), the preview cards (og), the voice recorder,
                 the engine's fixture corpus and its generated feature header
-public/         favicon, preview cards, the vendored Stockfish and Maia, the recorded voices
+public/         favicon, preview cards, the vendored Stockfish, the recorded voices
 paper.pdf       Elo World, the design's source
 ```
 
 ### Modules
 
-| Module  | What it does                                                                                 |
-| ------- | -------------------------------------------------------------------------------------------- |
-| `bots`  | the three rosters — land, underwater, monsters (`roster/*.ts`, plain data) — a page for each |
-| `game`  | `/play` — human vs bot, bot vs bot, the move list with history, PGN copy, the speech panel   |
-| `board` | the chessground wrapper, orientation, legal dests, the promotion picker                      |
-| `about` | `/about` — a short prose page: how the bots work, the paper it comes from, credit            |
+| Module  | What it does                                                                               |
+| ------- | ------------------------------------------------------------------------------------------ |
+| `bots`  | the two rosters — land and monsters (`roster/*.ts`, plain data) — a page for each          |
+| `game`  | `/play` — human vs bot, bot vs bot, the move list with history, PGN copy, the speech panel |
+| `board` | the chessground wrapper, orientation, legal dests, the promotion picker                    |
+| `about` | `/about` — a short prose page: how the bots work, the paper it comes from, credit          |
 
 The tournament runner is a **dev CLI under `cli/`**, not a module — it needs every core and has
 no place in the shipped app. The rating and scheduler math it drives lives in `shared/rating` and
@@ -37,10 +37,9 @@ thin Node shell (run with `tsx`) over a `worker_threads` pool. `npm run arena` r
 roster over the paired opening set, printing the rating table and cross-table and writing
 `arena-results.json`; the same `--seed=` reproduces it exactly, and the result cache means a new
 bot only replays its own games. A game with a land animal in it is keyed on the `engine.wasm`
-build, so a rebuilt engine replays those once; a game between underwater animals and monsters
-never calls the engine, and survives it. It also writes the site's numbers, `src/modules/bots/roster/points.json`,
-committed: the fitted ratings shifted until the underwater animals sit, on average, at the Elo Maia
-was asked to play them at, so a bot's points read roughly as a person's rating (`toPoints`).
+build, so a rebuilt engine replays those once; a game between two monsters never calls the
+engine, and survives it. It also writes the site's numbers, `src/modules/bots/roster/points.json`,
+committed: the fitted ratings shifted by a fixed offset and rounded to tens (`toPoints`).
 
 Every `modules/<name>` is self-contained: `components/`, `composables/`, `utils/`, and an
 `index.ts` exporting only the public surface. Internals are never imported from outside the
@@ -59,14 +58,13 @@ One flat area per folder, each with its own `index.ts`, and deliberately **no ro
 | `eval`         | the feature registry, feature and weight vectors, `MATE_SCORE` — what a bot is, where `engine/` is what it does                                                                    |
 | `engine`       | the seeded RNG, the UCI codec, the UCI engine over a `goSearch`, the engine client and its transports                                                                              |
 | `monsters`     | the monsters: Stockfish over a `UciTransport`, and the engine that samples its MultiPV lines                                                                                       |
-| `underwater`   | Maia: the board as its tokens, the legal moves as its logits, the pick from the seeded stream, the ONNX session and `withMaia` for the arena                                       |
 | `wasm`         | the binding to `engine/build/engine.wasm` — loading, the linear-memory arena, `search`/`extract`/`perft`, and the `goSearch` over it                                               |
 | `talk`         | what the animals say: what a move took or checked and when an exchange is over, who answers one with what, and the conversation that picks the seeded lines and keeps the cooldown |
 | `game`         | `useGame` — one game with its move list, positions and repetition history, owned by the view that mounts it (`/play`)                                                              |
 | `ui`           | `useTheme` — the world a view puts the page in                                                                                                                                     |
 | `bots`         | `BotDefinition` (JSON on disk) and `BotConfig` (compiled), the frozen weight bases, the guard, and `compileBot` between them                                                       |
 | `openings`     | the curated paired opening set (JSON) and its validation                                                                                                                           |
-| `rating`       | Bradley–Terry MLE with a white advantage and Rao–Kupper draw term, CIs from the Hessian, and the ladder line through the sea and the monsters                                      |
+| `rating`       | Bradley–Terry MLE with a white advantage and Rao–Kupper draw term, CIs from the Hessian, and the ladder line through the monsters                                                  |
 | `scheduler`    | the pure `runGame`, a `worker_threads` pool, the result cache, adaptive pairing, and `runTournament` over all of it                                                                |
 | `test-support` | fixtures and helpers shared by specs — the wasm engine, component mounting, played games, weight vectors, a fake worker                                                            |
 
@@ -182,7 +180,7 @@ Small slips are common and blunders rare, which reads as a person playing — a 
 move, the paper's dilution, hangs a queen out of the blue. The pick is drawn from a seeded stream
 of its own, so a game replays from its seed. The thirteen weakest differ in temperature alone; the
 top three play one line and differ in how many nodes they search, the Dragon furthest. Where each
-sits is set by [METHOD.md](./METHOD.md#three-rosters-overlapping-evenly).
+sits is set by [METHOD.md](./METHOD.md#two-rosters-overlapping).
 
 The engine is the land engine with a `go` that asks Stockfish instead, so the play view cannot
 tell them apart; its answers are promises, because Stockfish is a process. In the browser the
@@ -195,33 +193,9 @@ random stream and is why `runGame` is async; each game worker owns one Stockfish
 and the result cache keys a game with a monster in it on the Stockfish build too. The sixteen
 are rated in the same table as the land roster.
 
-### Underwater animals
-
-A third roster, `UNDERWATER`, of **Maia alone** — a transformer trained to play the move a person
-at a given rating would. An underwater animal is a bot definition with no weights and
-`maia: { elo, greedy? }`; each move the board goes in as 64×12 tokens (flipped when Black is to
-move, since Maia only sees White's side), 4352 logits come out, the legal ones are softmaxed, and
-the move is drawn from the seeded stream — or, `greedy`, the likeliest is played. The sixteen
-differ in `elo`; the top five are greedy, since drawing stops getting stronger near the top of
-Maia's range.
-
-The model is vendored at `public/maia3/`, 23 MB, with its AGPL-3.0 licence beside it: upstream's
-fp16 weights stored as int8 by `cli/maia/quantize.py`, which halves the download and leaves the
-move almost untouched — 99% the same likeliest move, under 1% of the probability shifted — and
-the rest of the graph in fp32, since no CPU runtime has fp16 kernels. It is run by
-`onnxruntime-web` in the browser and by `onnxruntime-node` in the arena, 2× faster on a thread
-with bit-for-bit the same logits; `cli/maia/bench.ts` measures a candidate model or runtime
-against the one in `public/` on both counts.
-The runtime and the model load on the first underwater move: the worker's `isready` waits for
-them, so the board's loading state covers the download, and the land and monster rosters never
-fetch either. The model is then kept in Cache Storage (`downloadModel`), so a later visit skips
-the 23 MB. The arena plays them through `withMaia` in front of `createMover`, and the result
-cache keys a game with one in it on the model's digest.
-
-The pages follow the roster they show: `useTheme` in `shared/ui` lets a view say which world it is
-in, and the layout paints the document — the monsters' theme (violet squares, a slime-green
-highlight, a purple button) on `/monsters`, the sea on `/underwater`, and on `/play` whichever of
-the two is at the board, the monsters' first.
+`useTheme` in `shared/ui` lets a view pick the monsters' night theme (violet squares, a slime-green
+highlight, a purple button), and the layout paints the document with it — on `/monsters` and on
+`/play` whenever a monster is at the board.
 
 ### Talk
 
@@ -250,7 +224,7 @@ Every line is recorded with ElevenLabs `eleven_v3` into `public/voice/{en,ru}/<i
 ## App shell
 
 `vue-router` with the locale in the path, `/:locale(ru|en)/…` over the land roster,
-`/underwater`, `/monsters`, `/bots/:id`, `/play`, `/about`. Anything without a known locale prefix is re-entered under the
+`/monsters`, `/bots/:id`, `/play`, `/about`. Anything without a known locale prefix is re-entered under the
 reader's own locale rather than 404ing; a path that still matches nothing falls back to that
 locale's root, which keeps a typo like `/xx/play` from redirecting onto itself forever.
 

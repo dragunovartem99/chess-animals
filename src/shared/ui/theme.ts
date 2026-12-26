@@ -1,7 +1,7 @@
 import { onBeforeUnmount, readonly, ref, toValue, watchEffect } from "vue";
 import type { MaybeRefOrGetter } from "vue";
 
-export type Theme = "sea" | "monsters";
+export type Theme = "monsters";
 
 const current = ref<Theme>();
 

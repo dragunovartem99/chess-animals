@@ -5,7 +5,7 @@ import type { Role } from "chessops/types";
 import { computed, ref, watch } from "vue";
 
 import { ChessBoard } from "@/modules/board";
-import { ANIMALS_BY_ID, MONSTERS, ROSTER, UNDERWATER } from "@/modules/bots/roster";
+import { ANIMALS_BY_ID, MONSTERS, ROSTER } from "@/modules/bots/roster";
 import { fromUci } from "@/shared/engine/uci/moves";
 import { useGame } from "@/shared/game";
 import { useTheme } from "@/shared/ui";
@@ -159,7 +159,6 @@ async function restart() {
 			<PlayerPicker
 				v-model="players"
 				:land="ROSTER"
-				:underwater="UNDERWATER"
 				:monsters="MONSTERS"
 				:human="HUMAN"
 			/>

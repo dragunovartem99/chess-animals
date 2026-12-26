@@ -22,12 +22,6 @@ export default defineConfig({
 	// The arena writes tens of thousands of result files under `.cache/`; left unignored, the dev
 	// server tries to watch each one and trips the OS file-watcher limit (ENOSPC) on startup.
 	server: { watch: { ignored: ["**/.cache/**"] } },
-	// ES workers, not the default IIFE: the engine worker loads `onnxruntime-web` with a dynamic
-	// import, so only an underwater game fetches it, and IIFE output cannot split a chunk off.
-	// Every worker here is already started with `type: "module"`.
+	// Every worker here is started with `type: "module"`, so they build as ES modules too.
 	worker: { format: "es" },
-	// Served as it ships, not pre-bundled: the runtime finds its wasm beside its own script, and
-	// the dev server's pre-bundled copy sits in `.vite/deps/` with no wasm beside it — the request
-	// fell through to `index.html` and the first underwater move died on a "magic number".
-	optimizeDeps: { exclude: ["onnxruntime-web"] },
 });
