@@ -15,13 +15,6 @@ const monster: BotDefinition = {
 	weights: {},
 	stockfish: { nodes: 5000, lines: 5, temperature: 50 },
 };
-const fish: BotDefinition = {
-	id: "fish",
-	search: { depth: 1 },
-	weights: {},
-	maia: { elo: 1500 },
-};
-
 const spec = (white: BotDefinition, black: BotDefinition): GameSpec => ({
 	white,
 	black,
@@ -31,8 +24,7 @@ const spec = (white: BotDefinition, black: BotDefinition): GameSpec => ({
 });
 
 describe("botCost", () => {
-	it("orders maia over stockfish over the engine at any depth", () => {
-		expect(botCost(fish)).toBeGreaterThan(botCost(monster));
+	it("orders stockfish over the engine at any depth", () => {
 		expect(botCost(monster)).toBeGreaterThan(botCost(land));
 	});
 });
@@ -42,11 +34,10 @@ describe("takeCostliest", () => {
 		const queue = [
 			{ spec: spec(land, land), tag: "ll" },
 			{ spec: spec(monster, land), tag: "ml" },
-			{ spec: spec(land, fish), tag: "lf" },
-			{ spec: spec(fish, monster), tag: "fm" },
+			{ spec: spec(land, monster), tag: "lm" },
 		];
-		const order = Array.from({ length: 4 }, () => takeCostliest(queue)?.tag);
-		expect(order).toEqual(["lf", "fm", "ml", "ll"]);
+		const order = Array.from({ length: 3 }, () => takeCostliest(queue)?.tag);
+		expect(order).toEqual(["ml", "lm", "ll"]);
 		expect(queue).toEqual([]);
 	});
 

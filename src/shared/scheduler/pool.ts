@@ -3,7 +3,6 @@ import { Worker } from "node:worker_threads";
 
 import type { GoSearch } from "../engine";
 import type { Stockfish } from "../monsters";
-import type { MaiaSession } from "../underwater";
 import { runGame } from "./runGame";
 import type { GameReport, GameSpec } from "./types";
 
@@ -74,19 +73,14 @@ export function runGamesSerially({
 	specs,
 	goSearch,
 	stockfish,
-	maia,
 }: {
 	specs: readonly GameSpec[];
 	goSearch: GoSearch;
 	stockfish?: Stockfish;
-	maia?: MaiaSession;
 }): Promise<GameReport[]> {
 	// A chain rather than `Promise.all`: the games share one set of engines, which play one at a time.
 	return specs.reduce<Promise<GameReport[]>>(
-		async (played, spec) => [
-			...(await played),
-			await runGame({ spec, goSearch, stockfish, maia }),
-		],
+		async (played, spec) => [...(await played), await runGame({ spec, goSearch, stockfish })],
 		Promise.resolve([])
 	);
 }

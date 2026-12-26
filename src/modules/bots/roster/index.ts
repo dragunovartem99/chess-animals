@@ -27,7 +27,6 @@ import { SPIDER } from "./spider";
 import { TIGER } from "./tiger";
 import { TROLL } from "./troll";
 import type { Animal } from "./types";
-import { UNDERWATER } from "./underwater";
 import { VAMPIRE } from "./vampire";
 import { WITCH } from "./witch";
 import { WOLF } from "./wolf";
@@ -77,11 +76,10 @@ export const MONSTERS: Animal[] = [
 	DRAGON,
 ];
 
-export { UNDERWATER };
 export { pointsOf } from "./points";
 
 // Everyone a player can meet, in the order the site lists the rosters.
-export const ANIMALS: Animal[] = [...ROSTER, ...UNDERWATER, ...MONSTERS];
+export const ANIMALS: Animal[] = [...ROSTER, ...MONSTERS];
 
 export const ANIMALS_BY_ID = new Map(ANIMALS.map((animal) => [animal.definition.id, animal]));
 

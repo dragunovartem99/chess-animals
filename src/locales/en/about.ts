@@ -3,14 +3,10 @@ export default {
 	lede: "Chess bots with a personality each, from worse than any person to stronger than most — a place to play them, and one rating that ranks them all.",
 	bots: {
 		title: "How the bots work",
-		body: "The bots come in three rosters, and each runs on its own engine:",
+		body: "The bots come in two rosters, and each runs on its own engine:",
 		land: {
 			name: "Land animals",
 			text: "one small engine written for this site. A move is scored as the dot product of a feature vector describing the position and a weight vector unique to each animal.",
-		},
-		underwater: {
-			name: "Underwater animals",
-			text: "Maia, a network trained on Lichess games to play like people. Each one is asked to play at a different rating.",
 		},
 		monsters: {
 			name: "Monsters",
@@ -19,7 +15,7 @@ export default {
 	},
 	points: {
 		title: "What the stars mean",
-		body: "Every bot plays every other in a big tournament, and its results become points. Maia plays like people at a known rating, so the whole scale is pinned to the underwater animals: a bot's points read roughly like a Lichess rating. The weakest animals are worse than any person, so their points go below zero.",
+		body: "Every bot plays every other in a big tournament, and its results become points. Both rosters are rated in one shared table, so the points say who is stronger across them. The weakest animals are worse than any person, so their points go below zero.",
 	},
 	paper: {
 		title: "Background",
@@ -31,11 +27,6 @@ export default {
 			name: "Stockfish.js 19",
 			role: "plays the monsters.",
 			license: "GNU GPL v3",
-		},
-		maia: {
-			name: "Maia-3",
-			role: "from the University of Toronto's CSSLab plays the underwater animals.",
-			license: "GNU AGPL v3",
 		},
 		source: "Source",
 	},

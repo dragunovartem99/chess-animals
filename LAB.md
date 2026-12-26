@@ -3,8 +3,8 @@
 What the bench in [`cli/lab.ts`](./cli/lab.ts) says about weights today. This file is the current
 state, not a log: when a re-run changes a number, overwrite it.
 
-It covers the land animals only. The underwater animals and the monsters carry no weights — a
-Maia rating, a Stockfish temperature — and the arena places them directly; see their comments in
+It covers the land animals only. The monsters carry no weights — only a Stockfish temperature and
+node budget — and the arena places them directly; see their comments in
 `src/modules/bots/roster/`.
 
 ## How to run it

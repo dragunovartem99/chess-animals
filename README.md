@@ -1,19 +1,16 @@
 # chess-animals
 
 <img src="public/og.png" alt="chess-animals preview card: the roster, weakest first">
-<img src="public/og-underwater.png" alt="chess-animals preview card: the underwater roster, weakest first">
 <img src="public/og-monsters.png" alt="chess-animals preview card: the monsters, weakest first">
 
 Every animal plays chess its own strange way. Can you beat one?
 
-Three rosters of sixteen, each on its own engine:
+Two rosters of sixteen, each on its own engine:
 
 - **Land animals** run on one small C engine compiled to wasm. A personality is nothing but a set
   of tunable heuristic weights, and a move is a dot product between those weights and one feature
   vector describing the position — the random 🐴 Donkey is all zeros, the check-happy 🐐 Goat
   weighs checks over captures.
-- **Underwater animals** are [Maia](https://maiachess.com/), a network trained to play like
-  people, each asked for a different rating — the 🦐 Shrimp at 900 up to the 🐋 Whale at 2500.
 - **Monsters** are Stockfish, softened: each weighs its top lines and sometimes plays a worse one,
   more often the hotter it runs — up to the 🐉 Dragon, which never slips.
 
@@ -65,12 +62,11 @@ merging requires them to pass; every push to `main` deploys to [chess-animals.co
 
 ## Where it stands
 
-All 48 are rated together by the arena, in points pinned to Maia's human-like ratings: from the
-Dove (−450) to the Dragon (2400). The land roster tops out at the Tiger (1800); the sea starts
-about 550 below it and the monsters about 580 below the Whale, so each roster reaches into the next. Built: the feature evaluation and a PVS search with quiescence in C, Maia and
-Stockfish in the browser, `/play` with a move list to step through and copy as PGN and a speech
-panel where the animals talk, voiced in both languages, `/about`, and the dev CLI
-`npm run arena`.
+All 32 are rated together by the arena, weakest first from the Dove to the Dragon. Land tops out
+at the Tiger, and the weakest monsters reach down past it so the two rosters overlap. Built: the
+feature evaluation and a PVS search with quiescence in C, Stockfish in the browser, `/play` with a
+move list to step through and copy as PGN and a speech panel where the animals talk, voiced in
+both languages, `/about`, and the dev CLI `npm run arena`.
 
 Next, per [PLAN.md](./PLAN.md): golden-game fixtures and a tablebase probe interface.
 
@@ -78,5 +74,5 @@ Next, per [PLAN.md](./PLAN.md): golden-game fixtures and a tablebase probe inter
 
 [_Elo World, a framework for benchmarking weak chess engines_](paper.pdf), Dr. Tom Murphy VII
 Ph.D., SIGBOVIK 2019. Board by [chessground](https://github.com/lichess-org/chessground), rules by
-[chessops](https://github.com/niklasf/chessops), both from lichess. Underwater animals by [Maia](https://maiachess.com/), monsters by
+[chessops](https://github.com/niklasf/chessops), both from lichess. Monsters by
 [Stockfish](https://stockfishchess.org/).

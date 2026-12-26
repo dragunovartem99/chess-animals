@@ -25,8 +25,8 @@ own stated weaknesses as its design constraints:
 ## One mechanism for every bot
 
 The central design choice: **every land animal, serious or silly, is the same code path.** A
-move's score is a dot product. (The underwater animals and the monsters are Maia and Stockfish;
-they carry no weights, and serve as the scale's anchors and its top.)
+move's score is a dot product. (The monsters are Stockfish; they carry no weights, and serve as
+the scale's top.)
 
 ```ts
 score = dot(features(position, move), weights);
@@ -113,48 +113,32 @@ to infinity. Order-independent and imbalance-robust, which is precisely what the
 with. Standard errors from the inverse Hessian diagonal give the confidence intervals the
 scheduler needs.
 
-**Anchored to people** — the fit only fixes differences, so the arena shifts the whole table until
-the underwater animals that draw their move sit, on average, at the rating Maia was asked to play
-them at — a greedy one plays its likeliest move every time, far above that rating. A bot's
-points then read roughly as a person's rating, and the weakest animals fall below zero.
+**Shifted by a fixed offset** — the fit only fixes differences, so the arena adds a fixed constant
+and rounds to tens. With no roster playing at a known human rating there is no external anchor to
+re-fit against, and a fixed offset keeps successive runs on the same scale. The weakest animals
+fall below zero.
 
-**Smoothed along a ladder** — the sea and the monsters differ only in a strength knob, each set
-to sit evenly apart, so each roster is a ladder. Their points come from one straight line fitted
-over the rung index, weighted by each rating's precision: an animal's number draws on the games of
-all sixteen, and noise can't put a cooler monster below a hotter one. The line assumes the rungs
-are even, so the arena prints any animal more than 2.5 standard errors off it — a knob no longer
-sitting where the ladder says. Land stays as measured: each land animal is its own idea, not a
-rung.
+**Smoothed along a ladder** — the monsters differ only in strength knobs set to sit evenly apart,
+so their roster is a ladder. Their points come from one straight line fitted over the rung index,
+weighted by each rating's precision: an animal's number draws on the games of all sixteen, and
+noise can't put a cooler monster below a hotter one. The line assumes the rungs are even, so the
+arena prints any animal more than 2.5 standard errors off it — a knob no longer sitting where the
+ladder says. Land stays as measured: each land animal is its own idea, not a rung.
 
-## Three rosters, overlapping evenly
+## Two rosters, overlapping
 
-Land is the weakest roster, the sea the middle one, the monsters the strongest — and each reaches
-into the next, so a player who outgrows one finds the next already waiting at their level. The
-shape is fixed by three rules:
+Land is the weaker roster and the monsters the stronger, and the monsters' bottom reaches below
+land's top (Tiger) so a player who outgrows land finds a monster already at that level. Land is
+never moved to fit a ladder: each land animal is an idea, not a strength setting.
 
-- **Fixed ends.** Land's own ladder, bottom to Tiger, and the Dragon on top of everything stay put.
-  A land animal is an idea, not a strength setting, so it is never moved to fit a ladder.
-- **Equal overlaps.** The sea starts about 600 arena points below the Tiger, and the monsters about
-  600 below the Whale. That pins the Shrimp's and the Clown's rating and leaves the rest to spacing.
-- **Even rungs, read off a measured curve.** Inside a roster the animals sit evenly apart — about
-  60 in both — near land's own texture. A knob spaced evenly is not a
-  strength spaced evenly: Maia moves little from 800 to 1200 Elo and a lot either side, and
-  temperature matters in ratios, not steps. So each animal's knob is inverted from the curve the
-  arena measured, never picked on a round grid, which is what once left four sea animals within 60
-  and monsters tied outright.
-
-Each roster runs out of its own knob before its top. Maia drawing its move stops getting stronger
-near 1900, so the top five sea animals play the likeliest move instead; temperature stops at zero,
-so the top three monsters play one line and differ in how far they see — and that too runs out:
-Stockfish past about 10 000 nodes gains nothing the arena can measure.
-
-A smaller overlap would crowd the rungs into the arena's noise; a larger one would drop the
-weakest monsters below the Hare. 600 is the narrowest overlap whose gaps stay clear of a run's
-±40, with one correction pass on any neighbours that land too close.
+Inside the monsters the rungs sit evenly apart, read off a measured curve rather than an evenly
+spaced knob: temperature matters in ratios, not steps. Temperature stops at zero, so the top three
+monsters play one line and differ in how many nodes they see — and that too runs out: Stockfish
+past about 10 000 nodes gains nothing the arena can measure.
 
 ## Buying speed instead of games
 
-The three rosters are 48 bots, rated together on every run. Four choices keep that cheap:
+The two rosters are 32 bots, rated together on every run. Four choices keep that cheap:
 
 1. **Whole games run inside a worker.** The runner is a dev CLI: a Node `worker_threads` worker
    takes `{ white, black, openingFen, seed, plyLimit }` and returns a result — no per-move round
@@ -172,19 +156,11 @@ On top of that, **adaptive pairing** rather than a full round robin: play the pa
 most reduces rating uncertainty — close ratings, wide intervals — and stop once the ordering has
 held for two refits in a row.
 
-**Where the time goes, and what did not help.** A Maia move costs ~50 ms under `onnxruntime-node`
-(~110 in the browser's wasm), a Stockfish move ~7, a land move ~1: a full run is ~20 minutes only
-when the sea's games replay, and near-instant off the cache otherwise. Measured and dropped:
+**Where the time goes.** A Stockfish move costs ~7 ms and a land move ~1: a full run replays only
+what the cache or a rebuild invalidates. Measured and dropped:
 
-- **Batching Maia** across games — a run is compute-bound, not memory-bound: 16 positions in one
-  call cost the same per position as one, so interleaving games in a worker would buy nothing.
-- **Quantizing the activations** too (`quantize_dynamic`, `MatMulInteger`) — 1.4× in wasm, but
-  the move distribution moved 4× further than the int8 weights alone did, and onnxruntime-node
-  ran the per-channel graph into noise.
-- **Longest games first** in the pool — workers already sit ~75% busy, and starting every Maia
-  game at once makes them fight over memory bandwidth: slower overall.
 - **Judging the stop on the smoothed order** — overlapping rosters keep swapping across roster
-  lines, so it played more games, not fewer. Land, not the sea, is what settles last.
+  lines, so it played more games, not fewer. Land is what settles last.
 
 ## How we know it works
 
