@@ -23,8 +23,9 @@ function label({ name, size, palette }: { name: string; size: number; palette: P
 	return el(
 		"div",
 		{
-			marginTop: 12,
-			padding: "3px 14px",
+			marginTop: 8,
+			padding: "2px 14px",
+			lineHeight: 1.15,
 			borderRadius: 999,
 			backgroundColor: palette.paper,
 			border: `3px solid ${palette.ink}`,
@@ -85,7 +86,7 @@ export function bubbleRow({ chips, palette }: { chips: Chip[]; palette: Palette 
 	const l = layout(half, 92);
 	return el(
 		"div",
-		{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 30 },
+		{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 24 },
 		rows.map((row, r) =>
 			el(
 				"div",

@@ -22,6 +22,7 @@ export function title({ text, palette }: { text: string; palette: Palette }) {
 			fontFamily: "Fredoka",
 			fontSize: 104,
 			fontWeight: 600,
+			lineHeight: 1.05,
 			color: "#ffffff",
 			letterSpacing: 1,
 			marginTop: 8,
@@ -36,8 +37,8 @@ export function tagline({ text, palette }: { text: string; palette: Palette }) {
 	return el(
 		"div",
 		{
-			marginTop: 20,
-			padding: "12px 32px",
+			marginTop: 16,
+			padding: "10px 32px",
 			maxWidth: 1090,
 			borderRadius: 999,
 			backgroundColor: palette.paper,
