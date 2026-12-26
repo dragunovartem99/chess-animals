@@ -6,7 +6,7 @@ import type { Theme } from "@/shared/ui";
 
 import LocaleSwitcher from "./LocaleSwitcher.vue";
 
-const LOGOS: Record<Theme, string> = { sea: "🫧", monsters: "🌚" };
+const LOGOS: Record<Theme, string> = { monsters: "🌚" };
 
 // Set on the document, not on this layout: the page's background is the body's, and the variables
 // that repaint the board and the cards are read from the root.
@@ -42,7 +42,6 @@ onBeforeUnmount(() => {
 		<div class="header-sub">
 			<nav class="container nav">
 				<RouterLink :to="{ name: 'roster' }">{{ $t("nav.roster") }}</RouterLink>
-				<RouterLink :to="{ name: 'underwater' }">{{ $t("nav.underwater") }}</RouterLink>
 				<RouterLink :to="{ name: 'monsters' }">{{ $t("nav.monsters") }}</RouterLink>
 				<RouterLink :to="{ name: 'play' }">{{ $t("nav.play") }}</RouterLink>
 				<RouterLink :to="{ name: 'about' }">{{ $t("nav.about") }}</RouterLink>

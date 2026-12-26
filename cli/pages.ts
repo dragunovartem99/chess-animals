@@ -10,12 +10,6 @@ const ORIGIN = "https://chess-animals.com";
 
 export const PAGES = {
 	land: { slug: "", image: "og.png", title: "Chess Animals", description: en.roster.lead },
-	underwater: {
-		slug: "underwater",
-		image: "og-underwater.png",
-		title: `Chess Animals — ${en.nav.underwater}`,
-		description: en.underwater.lead,
-	},
 	monsters: {
 		slug: "monsters",
 		image: "og-monsters.png",

@@ -6,7 +6,6 @@ import { parseCommand } from "@/shared/engine/uci/parseCommand";
 import { serializeResponse } from "@/shared/engine/uci/serialize";
 import { createUciEngine } from "@/shared/engine/uciEngine";
 import { createMonsterEngine, createStockfish } from "@/shared/monsters";
-import { createMaiaSession, createUnderwaterEngine, downloadModel } from "@/shared/underwater";
 import { createWasmGoSearch, loadEngine } from "@/shared/wasm";
 import type { WasmEngine } from "@/shared/wasm";
 
@@ -14,11 +13,6 @@ import type { WasmEngine } from "@/shared/wasm";
 // plays: the land roster never pays for its 1.8 MB. Its script and its wasm sit side by side,
 // which is where the script looks for it.
 const STOCKFISH_URL = `${import.meta.env.BASE_URL}stockfish/stockfish-19-lite-single.js`;
-
-// Vendored in `public/` for the same reason, and fetched by the first underwater animal that plays:
-// nobody else pays for its 23 MB, and a returning player reads it back from Cache Storage.
-const MAIA_MODEL_URL = `${import.meta.env.BASE_URL}maia3/maia3_int8_f32.onnx`;
-const fetchModel = () => downloadModel({ url: MAIA_MODEL_URL });
 
 // What any kind of bot is to this file: a command in, responses out, now or a moment later.
 type Engine = { handle: (command: UciCommand) => UciResponse[] | Promise<UciResponse[]> };
@@ -40,15 +34,6 @@ function build({
 	name: string;
 }): Engine {
 	const config = compileBot(definition);
-	if (config.maia) {
-		const session = createMaiaSession({ load: fetchModel });
-		return createUnderwaterEngine({
-			config,
-			name,
-			session,
-			goSearch: createWasmGoSearch(module),
-		});
-	}
 	if (!config.stockfish)
 		return createUciEngine({ config, name, goSearch: createWasmGoSearch(module) });
 
