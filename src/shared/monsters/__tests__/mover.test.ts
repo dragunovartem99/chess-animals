@@ -39,7 +39,7 @@ function setup(offer: Line[] = LINES) {
 }
 
 describe("createMover", () => {
-	it("searches a land bot as ever, and never asks Stockfish", async () => {
+	it("searches an animal bot as ever, and never asks Stockfish", async () => {
 		const { move, goSearch, asked } = setup();
 
 		await move(request(undefined));

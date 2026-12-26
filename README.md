@@ -7,7 +7,7 @@ Every animal plays chess its own strange way. Can you beat one?
 
 Two rosters of sixteen, each on its own engine:
 
-- **Land animals** run on one small C engine compiled to wasm. A personality is nothing but a set
+- **Animals** run on one small C engine compiled to wasm. A personality is nothing but a set
   of tunable heuristic weights, and a move is a dot product between those weights and one feature
   vector describing the position — the random 🐴 Donkey is all zeros, the check-happy 🐐 Goat
   weighs checks over captures.
@@ -56,14 +56,15 @@ merging requires them to pass; every push to `main` deploys to [chess-animals.co
 | ------------------------------------ | ------------------------------------------------------------------------ |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | how the app is built — layout, modules, the eval, the engine, deployment |
 | [METHOD.md](./METHOD.md)             | what it measures — the paper, the feature vector, rating                 |
-| [LAB.md](./LAB.md)                   | what the weight bench measured — findings, singles, the land roster      |
+| [LAB.md](./LAB.md)                   | what the weight bench measured — findings, singles, the animal roster    |
 | [AGENTS.md](./AGENTS.md)             | code conventions this repo holds itself to                               |
 | [PLAN.md](./PLAN.md)                 | what lands next                                                          |
 
 ## Where it stands
 
-All 32 are rated together by the arena, weakest first from the Dove to the Dragon. Land tops out
-at the Tiger, and the weakest monsters reach down past it so the two rosters overlap. Built: the
+All 32 are rated together by the arena, weakest first from the Dove to the Dragon. The animal
+roster tops out at the Tiger, and the weakest monsters reach down past it so the two rosters
+overlap. Built: the
 feature evaluation and a PVS search with quiescence in C, Stockfish in the browser, `/play` with a
 move list to step through and copy as PGN and a speech panel where the animals talk, voiced in
 both languages, `/about`, and the dev CLI `npm run arena`.

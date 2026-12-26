@@ -24,7 +24,7 @@ const LIMITS = {
 	Temperature: { key: "temperature", min: 0, max: Infinity },
 } as const;
 
-// `undefined` for an option that is not a monster's, so the land engine underneath can have it; the
+// `undefined` for an option that is not a monster's, so the base engine underneath can have it; the
 // config unchanged for one that is but has no usable value, because UCI says an engine ignores
 // what it does not understand.
 export function applyMonsterOption({

@@ -10,7 +10,7 @@ import { createWasmGoSearch, loadEngine } from "@/shared/wasm";
 import type { WasmEngine } from "@/shared/wasm";
 
 // Vendored in `public/`, so it is served as it is and only fetched by the first monster that
-// plays: the land roster never pays for its 1.8 MB. Its script and its wasm sit side by side,
+// plays: the animal roster never pays for its 1.8 MB. Its script and its wasm sit side by side,
 // which is where the script looks for it.
 const STOCKFISH_URL = `${import.meta.env.BASE_URL}stockfish/stockfish-19-lite-single.js`;
 

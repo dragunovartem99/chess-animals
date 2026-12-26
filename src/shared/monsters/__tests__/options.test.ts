@@ -35,7 +35,7 @@ describe("monster options", () => {
 		expect(set("Lines", "500")?.lines).toBe(500);
 	});
 
-	it("leaves an option that is not a monster's to the land engine", () => {
+	it("leaves an option that is not a monster's to the base engine", () => {
 		expect(applyMonsterOption({ config: shark, name: "swarm", value: "7" })).toBeUndefined();
 	});
 
@@ -50,9 +50,9 @@ describe("monster options", () => {
 		expect(applyMonsterOption({ config: shark, name, value })).toBe(shark);
 	});
 
-	it("leaves a land bot alone", () => {
-		const land = compileBot({ id: "owl", search: { depth: 3 }, weights: {} });
+	it("leaves an animal bot alone", () => {
+		const animal = compileBot({ id: "owl", search: { depth: 3 }, weights: {} });
 
-		expect(applyMonsterOption({ config: land, name: "Lines", value: "3" })).toBe(land);
+		expect(applyMonsterOption({ config: animal, name: "Lines", value: "3" })).toBe(animal);
 	});
 });

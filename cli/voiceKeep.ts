@@ -19,7 +19,7 @@ if (!CAST[id] || !found)
 	throw new Error(`no preview ${n} of ${id}: run npm run voice:design -- ${id}`);
 const preview = found;
 
-const rosters = { land: ROSTER, monsters: MONSTERS };
+const rosters = { animals: ROSTER, monsters: MONSTERS };
 const roster = Object.entries(rosters).find(([, animals]) =>
 	animals.some((animal) => animal.definition.id === id)
 )?.[0];

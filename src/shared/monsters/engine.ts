@@ -53,10 +53,10 @@ async function pickMove({
 	return move ? [{ type: "bestmove", move: toUci({ position, move }) }] : NULL_MOVE;
 }
 
-// Stockfish, softened (see `StockfishOptions`). Everything but `go` and its options is the land
+// Stockfish, softened (see `StockfishOptions`). Everything but `go` and its options is the base
 // engine's; Stockfish starts on the first command that needs it.
 export function createMonsterEngine({ config, name, stockfish, goSearch }: MonsterEngineState) {
-	const land = createUciEngine({ config, name, goSearch });
+	const base = createUciEngine({ config, name, goSearch });
 	let current = config;
 	let seed: number | string = config.id;
 	let rng: Rng = createRng(seed);
@@ -66,18 +66,18 @@ export function createMonsterEngine({ config, name, stockfish, goSearch }: Monst
 		async handle(command: UciCommand): Promise<UciResponse[]> {
 			switch (command.type) {
 				case "uci":
-					return land
+					return base
 						.handle(command)
 						.toSpliced(-1, 0, ...describeMonsterOptions(current));
 				case "isready":
 					await stockfish.init();
-					return land.handle(command);
+					return base.handle(command);
 				case "ucinewgame":
 					rng = createRng(seed);
 					game = freshGame();
 					await stockfish.init();
 					await stockfish.newGame();
-					return land.handle(command);
+					return base.handle(command);
 				case "setoption": {
 					const next = applyMonsterOption({ config: current, ...command });
 					if (next) {
@@ -89,11 +89,11 @@ export function createMonsterEngine({ config, name, stockfish, goSearch }: Monst
 						rng = createRng(seed);
 					}
 
-					return land.handle(command);
+					return base.handle(command);
 				}
 				case "position":
 					game = replay(command);
-					return land.handle(command);
+					return base.handle(command);
 				case "go":
 					return pickMove({ command, config: current, stockfish, game, rng });
 				default:

@@ -1,5 +1,5 @@
 export default {
-	group: { land: "On land", monsters: "Monsters" },
+	group: { animals: "Animals", monsters: "Monsters" },
 	human: "You",
 	play: "Play",
 	ready: "Press Play to begin",

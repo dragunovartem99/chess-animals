@@ -158,7 +158,7 @@ async function restart() {
 		<aside class="panel card">
 			<PlayerPicker
 				v-model="players"
-				:land="ROSTER"
+				:animals="ROSTER"
 				:monsters="MONSTERS"
 				:human="HUMAN"
 			/>

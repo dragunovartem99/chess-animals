@@ -4,12 +4,12 @@ import type { Color } from "chessops/types";
 import { pointsOf } from "@/modules/bots/roster";
 import type { Animal } from "@/modules/bots/roster";
 
-defineProps<{ land: Animal[]; monsters: Animal[]; human: string }>();
+defineProps<{ animals: Animal[]; monsters: Animal[]; human: string }>();
 const players = defineModel<Record<Color, string>>({ required: true });
 
 const COLORS: Color[] = ["white", "black"];
 // One select, two groups, in the order the site lists the rosters.
-const GROUPS = ["land", "monsters"] as const;
+const GROUPS = ["animals", "monsters"] as const;
 </script>
 
 <template>

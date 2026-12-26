@@ -19,7 +19,7 @@ import type { Page } from "./pages";
 // own card (see ./pages.ts); every card is one layout, painted in its world's colours.
 
 const CARDS: { page: Page; animals: Animal[]; world: World }[] = [
-	{ page: PAGES.land, animals: ROSTER, world: FOREST },
+	{ page: PAGES.animals, animals: ROSTER, world: FOREST },
 	{ page: PAGES.monsters, animals: MONSTERS, world: NIGHT },
 ];
 

@@ -1,5 +1,5 @@
 export default {
-	group: { land: "На суше", monsters: "Монстры" },
+	group: { animals: "Животные", monsters: "Монстры" },
 	human: "Вы",
 	play: "Играть",
 	ready: "Нажмите «Играть», чтобы начать",
