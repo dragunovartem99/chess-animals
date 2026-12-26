@@ -33,7 +33,7 @@ export function buildTree({
 			flexDirection: "column",
 			alignItems: "center",
 			justifyContent: "center",
-			paddingTop: 40,
+			paddingTop: 24,
 			backgroundImage: `url(${backgroundDataUri})`,
 			backgroundSize: `${OG_WIDTH}px ${OG_HEIGHT}px`,
 		},
