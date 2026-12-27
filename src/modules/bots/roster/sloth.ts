@@ -7,7 +7,7 @@ export const SLOTH: Animal = {
 	tint: "#8a7a5c",
 	definition: {
 		id: "sloth",
-		search: { depth: 2 },
+		search: { depth: 2, openingWindow: 12 },
 		base: "material",
 		weights: { huddle: 550 },
 	},

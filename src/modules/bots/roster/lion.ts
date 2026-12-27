@@ -7,7 +7,7 @@ export const LION: Animal = {
 	tint: "#a0522d",
 	definition: {
 		id: "lion",
-		search: { depth: 3, quiescence: true },
+		search: { depth: 3, quiescence: true, openingWindow: 12 },
 		base: "material",
 		weights: {
 			kingDanger: -40,

@@ -7,7 +7,7 @@ export const ELEPHANT: Animal = {
 	tint: "#7c7f86",
 	definition: {
 		id: "elephant",
-		search: { depth: 2 },
+		search: { depth: 2, openingWindow: 12 },
 		base: "material",
 		weights: { sameColorSquares: 600 },
 	},

@@ -11,6 +11,12 @@ export type SearchOptions = {
 	// A ceiling on how much work one move may cost. Reaching it does not corrupt the result: the
 	// search plays the best move of the last depth it finished.
 	nodeLimit?: number;
+	// Opening variety without blunders: while `openingMoves` has not been passed, draw uniformly
+	// among root moves proven to score within this margin (in eval units, 20 ≈ a fifth of a pawn
+	// at classical material) of the best. 0 or omitted keeps pure argmax.
+	openingWindow?: number;
+	// Last fullmove number `openingWindow` applies to; defaults to 10 when the window is on.
+	openingMoves?: number;
 };
 
 export type GoRequest = {

@@ -5,7 +5,7 @@
 
 // Bumped whenever an export's signature or the linear-memory layout changes: the TS binding
 // checks it at load, so a stale engine.wasm fails loudly instead of misreading memory.
-#define ENGINE_ABI_VERSION 2
+#define ENGINE_ABI_VERSION 3
 
 // Named exports rather than `--export-all`: the module's surface is exactly what is marked here.
 #ifdef __wasm__
@@ -35,10 +35,12 @@ ENGINE_EXPORT(io_rng) uint32_t *io_rng(void);
 ENGINE_EXPORT(io_result) double *io_result(void);
 
 // Searches the game in `io_text` with `io_weights`, `node_limit` 0 meaning none and `shuffle`
-// drawing the root's order from `io_rng`. Writes the move to `io_text` — empty when the game is
-// over — and returns 1, or returns 0 when the FEN does not parse or a move is illegal.
+// drawing the root's order from `io_rng`. `opening_window` (in eval points, 0 to disable) lets a
+// seeded move within that margin of the best be drawn through fullmove `opening_moves`. Writes
+// the move to `io_text` — empty when the game is over — and returns 1, or returns 0 on bad input.
 ENGINE_EXPORT(engine_search)
-int32_t engine_search(uint32_t depth, uint32_t quiescence, uint32_t node_limit, uint32_t shuffle);
+int32_t engine_search(uint32_t depth, uint32_t quiescence, uint32_t node_limit, uint32_t shuffle,
+                      uint32_t opening_window, uint32_t opening_moves);
 
 // Every feature of the position the game in `io_text` reaches, into `io_features`, the last move
 // read as the one that produced it. Returns 1, or 0 on the same bad input as the search.

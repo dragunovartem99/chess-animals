@@ -7,7 +7,7 @@ export const HARE: Animal = {
 	tint: "#a89a86",
 	definition: {
 		id: "hare",
-		search: { depth: 3 },
+		search: { depth: 3, openingWindow: 12 },
 		base: "material",
 		weights: { offeredMaterial: -20, mobility: 5 },
 	},

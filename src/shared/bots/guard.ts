@@ -58,6 +58,22 @@ export function assertBotDefinition(value: unknown): asserts value is BotDefinit
 		fail({ id, problem: "search.depth must be a whole number of at least 1" });
 	}
 
+	const { openingWindow, openingMoves } = search;
+	if (
+		openingWindow !== undefined &&
+		(typeof openingWindow !== "number" ||
+			!(openingWindow >= 0) ||
+			!Number.isFinite(openingWindow))
+	) {
+		fail({ id, problem: "search.openingWindow must be a finite number of at least 0" });
+	}
+	if (
+		openingMoves !== undefined &&
+		(!Number.isInteger(openingMoves) || (openingMoves as number) < 1)
+	) {
+		fail({ id, problem: "search.openingMoves must be a whole number of at least 1" });
+	}
+
 	const { base } = candidate;
 	if (base !== undefined && (typeof base !== "string" || !(base in BASES))) {
 		fail({ id, problem: `unknown base "${String(base)}"` });

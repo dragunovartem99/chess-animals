@@ -7,7 +7,7 @@ export const BEAR: Animal = {
 	tint: "#6e5647",
 	definition: {
 		id: "bear",
-		search: { depth: 3 },
+		search: { depth: 3, openingWindow: 12 },
 		base: "material",
 		weights: { huddle: 40 },
 	},

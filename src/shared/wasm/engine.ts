@@ -46,7 +46,18 @@ function createSearch({ exports, arena }: { exports: Exports; arena: Arena }) {
 
 		const nodeLimit = Math.min(options.nodeLimit ?? 0, MAX_NODE_LIMIT);
 		const quiescence = options.quiescence ? 1 : 0;
-		if (!exports.engine_search(options.depth, quiescence, nodeLimit, rngState ? 1 : 0)) {
+		const openingWindow = Math.max(0, Math.round(options.openingWindow ?? 0));
+		const openingMoves = openingWindow > 0 ? (options.openingMoves ?? 10) : 0;
+		if (
+			!exports.engine_search(
+				options.depth,
+				quiescence,
+				nodeLimit,
+				rngState ? 1 : 0,
+				openingWindow,
+				openingMoves
+			)
+		) {
 			throw rejected(game);
 		}
 

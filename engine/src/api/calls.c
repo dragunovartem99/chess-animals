@@ -18,7 +18,8 @@ static History history;
 static Search search;
 static Table table;
 
-int32_t engine_search(uint32_t depth, uint32_t quiescence, uint32_t node_limit, uint32_t shuffle) {
+int32_t engine_search(uint32_t depth, uint32_t quiescence, uint32_t node_limit, uint32_t shuffle,
+                      uint32_t opening_window, uint32_t opening_moves) {
 	Position pos;
 	Played played;
 	if (!replay(&pos, &history, &played)) {
@@ -28,7 +29,9 @@ int32_t engine_search(uint32_t depth, uint32_t quiescence, uint32_t node_limit, 
 	                                    .history = &history,
 	                                    .table = &table,
 	                                    .node_limit = node_limit,
-	                                    .quiescence = quiescence != 0});
+	                                    .quiescence = quiescence != 0,
+	                                    .opening_window = (double)opening_window,
+	                                    .opening_moves = opening_moves});
 	Rng rng = {.words = {io_rng()[0], io_rng()[1], io_rng()[2], io_rng()[3]}};
 	int plies = depth < MAX_PLY ? (int)depth : MAX_PLY;
 	SearchResult result = search_root(&search, &pos, plies, shuffle != 0 ? &rng : NULL);

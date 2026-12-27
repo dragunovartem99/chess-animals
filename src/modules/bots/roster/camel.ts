@@ -7,7 +7,7 @@ export const CAMEL: Animal = {
 	tint: "#a38a63",
 	definition: {
 		id: "camel",
-		search: { depth: 2, quiescence: true },
+		search: { depth: 2, quiescence: true, openingWindow: 12 },
 		base: "material",
 		weights: { passedPawnPush: 24, kingActivity: 20, development: 20 },
 	},

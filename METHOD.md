@@ -91,14 +91,24 @@ vectors. The eval context carries one `phase` scalar, and an endgame feature (`k
 `passedPawnPush`) scales its own _value_ by it — the same kind of shaping as `swarm` being negated
 on the way out — so it is still one weight per feature, one vector, one dot product.
 
-## Why there is no sampling
+## Why there is no sampling after the opening
 
-A bot always plays its argmax. Ties between equal moves are broken by a seeded shuffle of the root,
-and every pairing is played over the opening set, so two deterministic bots do not replay one game
-— that is where a result's variety comes from.
+Outside the opening a bot plays its argmax. Ties between equal moves are broken by a seeded shuffle
+of the root, and every pairing is played over the opening set, so two deterministic bots do not
+replay one game — that is where a result's variety comes from.
 
 There is no softmax `temperature`: the one animal that used it did so only to weaken itself,
 which a weight says just as well without throwing evaluation away at random.
+
+Opening variety without blunders is `search.openingWindow` instead. The material-based animals
+that set it (all but the Parrot, whose mirror must stay exact) draw uniformly among root moves
+**proven** to score within 12 eval points (~0.12 pawn at classical material) of the best through
+fullmove 10 (`openingMoves`). Each candidate is re-searched on the fixed window `(best - window,
++inf)`, where it either returns its exact score above the floor or fails low and is rejected —
+reusing a pass's fail-low score would admit a move whose upper bound only pretends to be close.
+Past the window's margin (a won piece, a mate, a strategic gap) nothing changes, and past
+`openingMoves` the bot is pure argmax again. Animals without a pawn-scale evaluation (Donkey, Dove,
+Dodo and friends) leave it off so their own scoring scale is never diluted.
 
 Everything random comes from one seeded xorshift128, per game. A tournament replays exactly.
 
@@ -132,9 +142,12 @@ the animals' top (Tiger) so a player who outgrows them finds a monster already a
 animal roster is never moved to fit a ladder: each animal is an idea, not a strength setting.
 
 Inside the monsters the rungs sit evenly apart, read off a measured curve rather than an evenly
-spaced knob: temperature matters in ratios, not steps. Temperature stops at zero, so the top three
-monsters play one line and differ in how many nodes they see — and that too runs out: Stockfish
-past about 10 000 nodes gains nothing the arena can measure.
+spaced knob: temperature matters in ratios, not steps. The thirteen weakest differ in temperature
+alone. At the top the halving steps run Genie 8 → Robot 4 → Dinosaur 2 → Dragon 0, with Robot and
+Dinosaur narrowing to three lines so those small temperatures still pick mostly among near-equal
+lines, and Dragon alone keeping `lines: 1`, temperature zero and the largest node budget — the
+ceiling never plays a diluted line. Stockfish past about 10 000 nodes gains nothing the arena can
+measure, which is why the top steps narrow the pick instead of buying more nodes.
 
 ## Buying speed instead of games
 

@@ -6,7 +6,7 @@ export const DINOSAUR: Animal = {
 	definition: {
 		id: "dinosaur",
 		search: { depth: 1 },
-		stockfish: { nodes: 2700, lines: 1, temperature: 0 },
+		stockfish: { nodes: 2700, lines: 3, temperature: 2 },
 		weights: {},
 	},
 };
