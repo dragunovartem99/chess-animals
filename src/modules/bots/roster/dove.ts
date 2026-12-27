@@ -7,7 +7,7 @@ export const DOVE: Animal = {
 	tint: "#8aa4c6",
 	definition: {
 		id: "dove",
-		search: { depth: 1, openingWindow: 12 },
+		search: { depth: 1, opening: { margin: 12 } },
 		weights: {
 			givesMate: -1,
 			givesCheck: -1000,

@@ -100,8 +100,8 @@ replay one game — that is where a result's variety comes from.
 There is no softmax `temperature`: the one animal that used it did so only to weaken itself,
 which a weight says just as well without throwing evaluation away at random.
 
-Opening variety is one shared `search.openingWindow: 12` on 30 of the 32 bots, through the default
-`openingMoves` (fullmove 10). Dodo and Parrot are left off: a 12-point window draws Dodo away from
+Opening variety is one shared `search.opening: { margin: 12 }` on 30 of the 32 bots, through the default
+`opening.moves` (fullmove 10). Dodo and Parrot are left off: a 12-point window draws Dodo away from
 its king walk (~90% of its king moves become pawn moves in measured games), and Parrot's job is
 to mirror the opponent's opening rather than vary its own. An engine animal draws uniformly among root moves **proven**
 to score within 12 eval points (~0.12 pawn at classical material) of the best: each candidate is
@@ -146,7 +146,7 @@ Inside the monsters the rungs sit evenly apart, read off a measured curve rather
 spaced knob: temperature matters in ratios, not steps. Temperature stops at zero, so the top three
 monsters (Robot, Dinosaur, Dragon) play one line and differ in how many nodes they see — and that
 too runs out: Stockfish past about 10 000 nodes gains nothing the arena can measure. During the
-opening all sixteen draw from the shared `openingWindow` instead.
+opening all sixteen draw from the shared `opening.margin` instead.
 
 ## Buying speed instead of games
 

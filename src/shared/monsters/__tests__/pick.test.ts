@@ -17,7 +17,7 @@ const LINES: Line[] = [
 ];
 
 function run({
-	search = { depth: 1, openingWindow: 15 },
+	search = { depth: 1, opening: { margin: 15 } },
 	options = OPTIONS,
 	fen = INITIAL_FEN,
 	moves = [] as string[],
@@ -45,7 +45,7 @@ function run({
 	}).then((line) => ({ line, asked, state: rng.state() }));
 }
 
-describe("pickStockfishLine inside openingWindow", () => {
+describe("pickStockfishLine inside search.opening.margin", () => {
 	it("draws uniformly among lines inside the margin and asks for wide MultiPV", async () => {
 		const found = await Promise.all(Array.from({ length: 60 }, (_, seed) => run({ seed })));
 
@@ -85,13 +85,13 @@ describe("pickStockfishLine outside and around the window", () => {
 		expect(found.state).toEqual(expected.state());
 	});
 
-	it("stops at openingMoves counted from the FEN and side to move, defaulting to 10", async () => {
+	it("stops at opening.moves counted from the FEN and side to move, defaulting to 10", async () => {
 		const move10 = INITIAL_FEN.replace(/ 1$/u, " 10");
 		const black10 = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 10";
 		expect(await linesOf(move10, ["e2e4"])).toBe(8);
 		expect(await linesOf(move10, ["e2e4", "e7e5"])).toBe(1);
 		expect(await linesOf(black10, ["e7e5"])).toBe(1);
-		expect(await linesOf(move10, [], { depth: 1, openingWindow: 15, openingMoves: 3 })).toBe(1);
+		expect(await linesOf(move10, [], { depth: 1, opening: { margin: 15, moves: 3 } })).toBe(1);
 	});
 
 	it("falls back cleanly when Stockfish offers nothing, and tolerates a bare FEN", async () => {

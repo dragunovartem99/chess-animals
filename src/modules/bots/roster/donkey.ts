@@ -7,7 +7,7 @@ export const DONKEY: Animal = {
 	tint: "#8c7c6d",
 	definition: {
 		id: "donkey",
-		search: { depth: 1, openingWindow: 12 },
+		search: { depth: 1, opening: { margin: 12 } },
 		weights: {},
 	},
 };

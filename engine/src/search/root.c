@@ -29,7 +29,7 @@ void search_init(Search *search, SearchConfig config) {
 	    .table = config.table,
 	    .node_limit = config.node_limit == 0 ? UINT64_MAX : config.node_limit,
 	    .quiescence = config.quiescence,
-	    .opening_window = config.opening_window,
+	    .opening_margin = config.opening_margin,
 	    .opening_moves = config.opening_moves,
 	};
 	for (Role role = PAWN; role < KING; role++) {
@@ -103,9 +103,9 @@ SearchResult search_root(Search *search, Position *pos, int depth, Rng *rng) {
 	if (result.best == MOVE_NONE) {
 		return unsearched(search, pos, moves[0]);
 	}
-	if (search->opening_window > 0 && pos->fullmoves <= search->opening_moves && !search->aborted &&
+	if (search->opening_margin > 0 && pos->fullmoves <= search->opening_moves && !search->aborted &&
 	    rng != NULL) {
-		return search_opening_window(search, pos, moves, count, result, depth, rng);
+		return search_opening_margin(search, pos, moves, count, result, depth, rng);
 	}
 	return result;
 }

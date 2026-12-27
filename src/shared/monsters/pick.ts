@@ -7,7 +7,7 @@ import type { Stockfish } from "./stockfish";
 
 // MultiPV candidates asked during the opening window: wide enough to fill the margin around the
 // best line, narrow enough that a 50 000-node budget is not spread over thirty hopeless moves.
-const WINDOW_LINES = 8;
+const OPENING_LINES = 8;
 
 // `fen` is the position `moves` started from, so its move counter and side to move both count:
 // black's reply on fullmove N already puts the game into fullmove N + 1.
@@ -20,9 +20,8 @@ function fullmoveOf({ fen, moves }: { fen: string; moves: readonly string[] }): 
 }
 
 // Shared by the play-view engine and the arena's mover so the rated policy is the one a player
-// faces. Inside `openingWindow` draws uniformly within the margin of the best; outside it (or
+// faces. Inside `search.opening` draws uniformly within `margin` of the best; outside it (or
 // when off) defers to `pickLine`. Both branches draw once from `rng`.
-
 export async function pickStockfishLine({
 	stockfish,
 	fen,
@@ -40,19 +39,20 @@ export async function pickStockfishLine({
 	search: SearchOptions;
 	rng: Rng;
 }): Promise<Line | undefined> {
-	const window = search.openingWindow ?? 0;
-	const opening =
-		window > 0 && fullmoveOf({ fen, moves }) <= (search.openingMoves ?? DEFAULT_OPENING_MOVES);
+	const margin = search.opening?.margin ?? 0;
+	const inWindow =
+		margin > 0 &&
+		fullmoveOf({ fen, moves }) <= (search.opening?.moves ?? DEFAULT_OPENING_MOVES);
 	const lines = await stockfish.lines({
 		fen,
 		moves,
 		nodes,
-		lines: opening ? Math.max(options.lines, WINDOW_LINES) : options.lines,
+		lines: inWindow ? Math.max(options.lines, OPENING_LINES) : options.lines,
 	});
-	if (!opening) return pickLine({ lines, temperature: options.temperature, rng });
+	if (!inWindow) return pickLine({ lines, temperature: options.temperature, rng });
 
 	const best = Math.max(...lines.map((line) => line.score));
-	const inside = lines.filter((line) => line.score >= best - window);
+	const inside = lines.filter((line) => line.score >= best - margin);
 
 	return inside.length > 0
 		? rng.pick(inside)

@@ -7,7 +7,7 @@ export const TIGER: Animal = {
 	tint: "#db7f2b",
 	definition: {
 		id: "tiger",
-		search: { depth: 3, quiescence: true, openingWindow: 12 },
+		search: { depth: 3, quiescence: true, opening: { margin: 12 } },
 		base: "material",
 		weights: { swarm: 20, mobility: 10 },
 	},

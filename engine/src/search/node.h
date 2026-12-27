@@ -26,9 +26,9 @@ typedef struct {
 // One pass over the root to `depth`. Aborted partway, it holds the best of the moves it finished.
 SearchResult search_pass(Search *search, Position *pos, Root root, int depth);
 
-// Draws uniformly among the root moves proven to score within `search->opening_window` of
+// Draws uniformly among the root moves proven to score within `search->opening_margin` of
 // `best`, including `best` itself. An abort partway keeps `best` from the completed pass.
-SearchResult search_opening_window(Search *search, Position *pos, const Move *moves, int count,
+SearchResult search_opening_margin(Search *search, Position *pos, const Move *moves, int count,
                                    SearchResult best, int depth, Rng *rng);
 
 // Fail-soft PVS to `depth`, then quiescence or the evaluation.

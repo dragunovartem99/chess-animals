@@ -7,7 +7,7 @@ export const DRAGON: Animal = {
 	tint: "#c0392b",
 	definition: {
 		id: "dragon",
-		search: { depth: 1, openingWindow: 12 },
+		search: { depth: 1, opening: { margin: 12 } },
 		stockfish: { nodes: 50000, lines: 1, temperature: 0 },
 		weights: {},
 	},

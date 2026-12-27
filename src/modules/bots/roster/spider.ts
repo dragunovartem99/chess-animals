@@ -7,7 +7,7 @@ export const SPIDER: Animal = {
 	tint: "#5f5a54",
 	definition: {
 		id: "spider",
-		search: { depth: 1, openingWindow: 12 },
+		search: { depth: 1, opening: { margin: 12 } },
 		base: "material",
 		weights: { mobility: 10 },
 	},

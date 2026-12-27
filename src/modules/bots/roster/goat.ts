@@ -8,7 +8,7 @@ export const GOAT: Animal = {
 	definition: {
 		id: "goat",
 		// Depth 1: the strategy is a priority over the moves in front of it, not a plan.
-		search: { depth: 1, openingWindow: 12 },
+		search: { depth: 1, opening: { margin: 12 } },
 		// No material base: it never once notices what it is losing.
 		base: "mate",
 		weights: {

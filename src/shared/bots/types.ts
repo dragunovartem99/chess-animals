@@ -10,8 +10,7 @@ export type StockfishOptions = { nodes: number; lines: number; temperature: numb
 // keyed by feature name, so appending a feature never reinterprets a saved bot.
 export type BotDefinition = {
 	id: string;
-	// Mostly unread by a monster, which searches Stockfish instead; openingWindow and
-	// openingMoves apply to both.
+	// Mostly unread by a monster, which searches Stockfish instead; opening applies to both.
 	search: SearchOptions;
 	// Present for a monster, whose moves all come from Stockfish.
 	stockfish?: StockfishOptions;

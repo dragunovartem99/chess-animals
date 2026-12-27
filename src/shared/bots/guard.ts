@@ -42,6 +42,21 @@ function checkStockfish({ id, stockfish }: { id: string; stockfish: unknown }): 
 // Bots arrive from files a person edited and from lab candidates. Neither is trustworthy, and a bot
 // that is quietly wrong plays a whole tournament before anyone notices, so it is rejected loudly
 // at the door instead.
+function checkOpening({ id, opening }: { id: unknown; opening: unknown }): void {
+	if (opening === undefined) return;
+
+	const options = (
+		typeof opening === "object" && opening !== null && !Array.isArray(opening) ? opening : {}
+	) as Record<string, unknown>;
+	const { margin, moves } = options;
+	if (typeof margin !== "number" || !(margin >= 0 && Number.isFinite(margin))) {
+		fail({ id, problem: "search.opening.margin must be a finite number of at least 0" });
+	}
+	if (moves !== undefined && (!Number.isInteger(moves) || (moves as number) < 1)) {
+		fail({ id, problem: "search.opening.moves must be a whole number of at least 1" });
+	}
+}
+
 export function assertBotDefinition(value: unknown): asserts value is BotDefinition {
 	if (typeof value !== "object" || value === null)
 		fail({ id: undefined, problem: "not an object" });
@@ -58,21 +73,7 @@ export function assertBotDefinition(value: unknown): asserts value is BotDefinit
 		fail({ id, problem: "search.depth must be a whole number of at least 1" });
 	}
 
-	const { openingWindow, openingMoves } = search;
-	if (
-		openingWindow !== undefined &&
-		(typeof openingWindow !== "number" ||
-			!(openingWindow >= 0) ||
-			!Number.isFinite(openingWindow))
-	) {
-		fail({ id, problem: "search.openingWindow must be a finite number of at least 0" });
-	}
-	if (
-		openingMoves !== undefined &&
-		(!Number.isInteger(openingMoves) || (openingMoves as number) < 1)
-	) {
-		fail({ id, problem: "search.openingMoves must be a whole number of at least 1" });
-	}
+	checkOpening({ id, opening: search.opening });
 
 	const { base } = candidate;
 	if (base !== undefined && (typeof base !== "string" || !(base in BASES))) {

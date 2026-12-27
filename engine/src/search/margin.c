@@ -31,9 +31,9 @@ static bool reaches_floor(Search *search, Position *pos, Move move, int depth, d
 	return found > floor;
 }
 
-SearchResult search_opening_window(Search *search, Position *pos, const Move *moves, int count,
+SearchResult search_opening_margin(Search *search, Position *pos, const Move *moves, int count,
                                    SearchResult best, int depth, Rng *rng) {
-	const double floor = best.score - search->opening_window;
+	const double floor = best.score - search->opening_margin;
 	Candidate candidates[MAX_MOVES];
 	int kept = 0;
 	candidates[kept++] = (Candidate){.move = best.best, .score = best.score};

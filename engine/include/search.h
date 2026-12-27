@@ -50,9 +50,9 @@ typedef struct {
 	bool aborted;
 	bool quiescence;
 	// Opening-only root window in eval units (centipawns at classical material weights): while
-	// `fullmoves <= opening_moves` a move within `opening_window` of the best is drawn uniformly.
+	// `fullmoves <= opening_moves` a move within `opening_margin` of the best is drawn uniformly.
 	// 0 for pure argmax with shuffled ties only.
-	double opening_window;
+	double opening_margin;
 	uint32_t opening_moves;
 } Search;
 
@@ -66,7 +66,7 @@ typedef struct {
 	// weights give stand-pat and delta pruning nothing to cut on.
 	uint64_t node_limit;
 	bool quiescence;
-	double opening_window;
+	double opening_margin;
 	uint32_t opening_moves;
 } SearchConfig;
 
@@ -82,7 +82,7 @@ typedef struct {
 // the root tries its moves in, which is the whole of a bot's tie-break: the first move to strictly
 // beat every one before it wins. NULL searches them in generated order. Past the node limit it is
 // the last pass to finish — or, when not even the first did, the best of the moves it got through.
-// With `opening_window` set, `rng` also draws among the moves certified within that margin of
+// With `opening_margin` set, `rng` also draws among the moves certified within that margin of
 // the best during the opening; otherwise only ties reach it.
 SearchResult search_root(Search *search, Position *pos, int depth, Rng *rng);
 

@@ -7,7 +7,7 @@ export const WOLF: Animal = {
 	tint: "#6b7885",
 	definition: {
 		id: "wolf",
-		search: { depth: 2, openingWindow: 12 },
+		search: { depth: 2, opening: { margin: 12 } },
 		base: "material",
 		weights: { swarm: 600 },
 	},

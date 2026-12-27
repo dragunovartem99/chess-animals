@@ -7,7 +7,7 @@ export const FOX: Animal = {
 	tint: "#c2632e",
 	definition: {
 		id: "fox",
-		search: { depth: 2, openingWindow: 12 },
+		search: { depth: 2, opening: { margin: 12 } },
 		base: "material",
 		weights: { opponentMobility: -8, hanging: -50 },
 	},

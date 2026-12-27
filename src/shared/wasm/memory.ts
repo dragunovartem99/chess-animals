@@ -1,7 +1,7 @@
 import { FEATURE_COUNT } from "../eval";
 
 // Bumped with `ENGINE_ABI_VERSION` in `engine/include/api.h`, and checked against it at load.
-export const ABI_VERSION = 3;
+export const ABI_VERSION = 4;
 
 // `IO_TEXT_SIZE` in `api.h`; the ABI version is what keeps the two in step.
 const TEXT_SIZE = 16384;
@@ -20,7 +20,7 @@ export type Exports = {
 		quiescence: number,
 		nodeLimit: number,
 		shuffle: number,
-		openingWindow: number,
+		openingMargin: number,
 		openingMoves: number
 	) => number;
 	engine_extract: () => number;

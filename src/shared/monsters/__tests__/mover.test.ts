@@ -95,12 +95,12 @@ describe("createMover on a monster", () => {
 	});
 });
 
-describe("createMover openingWindow", () => {
-	it("honours search.openingWindow over Stockfish's own lines and temperature", async () => {
+describe("createMover search.opening", () => {
+	it("honours search.opening.margin over Stockfish's own lines and temperature", async () => {
 		const { move, asked } = setup(LINES);
 		const found = await move({
 			...request(cold),
-			search: { depth: 1, openingWindow: 15 },
+			search: { depth: 1, opening: { margin: 15 } },
 		});
 
 		expect(asked[0]?.lines).toBe(8);

@@ -28,7 +28,7 @@ static const float *material(void) {
 	return weights;
 }
 
-static SearchResult run(const char *fen, double window, uint32_t opening_moves, uint64_t node_limit,
+static SearchResult run(const char *fen, double margin, uint32_t opening_moves, uint64_t node_limit,
                         uint32_t seed, Rng *rng_out) {
 	Position pos;
 	if (!position_from_fen(&pos, fen)) {
@@ -39,7 +39,7 @@ static SearchResult run(const char *fen, double window, uint32_t opening_moves, 
 	                                    .history = &history,
 	                                    .quiescence = true,
 	                                    .node_limit = node_limit,
-	                                    .opening_window = window,
+	                                    .opening_margin = margin,
 	                                    .opening_moves = opening_moves});
 	Rng rng = rng_seed(seed);
 	SearchResult result = search_root(&search, &pos, 1, &rng);
@@ -49,7 +49,7 @@ static SearchResult run(const char *fen, double window, uint32_t opening_moves, 
 	return result;
 }
 
-TEST(opening_window_draws_varied_moves_and_replays_by_seed) {
+TEST(opening_margin_draws_varied_moves_and_replays_by_seed) {
 	const char *start = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 	double best = run(start, 0, 10, 0, 1, NULL).score;
 	Move picked[30];
@@ -77,7 +77,7 @@ TEST(opening_window_draws_varied_moves_and_replays_by_seed) {
 	CHECK(distinct > 3);
 }
 
-TEST(opening_window_never_takes_a_blunder_or_misses_mate) {
+TEST(opening_margin_never_takes_a_blunder_or_misses_mate) {
 	// Qxe5 takes a pawn and loses the queen to dxe5; a safe move scores 0 with material alone.
 	const char *hang = "4k3/8/3p4/4p3/8/8/8/3QK3 w - - 0 1";
 	Move loose = MOVE_NONE;
@@ -90,12 +90,12 @@ TEST(opening_window_never_takes_a_blunder_or_misses_mate) {
 		CHECK(found.best != loose && found.score >= best - 20);
 	}
 
-	// Mate in one is worth far more than any window.
+	// Mate in one is worth far more than any margin.
 	SearchResult mate = run("6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1", 5000, 10, 0, 7, NULL);
 	CHECK(mate.score == (double)(MATE_SCORE - 1));
 }
 
-TEST(opening_window_stops_after_opening_moves_and_backs_off_on_abort) {
+TEST(opening_margin_stops_after_opening_moves_and_backs_off_on_abort) {
 	const char *start = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 	const char *late = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 15";
 	for (uint32_t seed = 1; seed <= 5; seed++) {

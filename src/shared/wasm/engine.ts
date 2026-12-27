@@ -47,16 +47,16 @@ function createSearch({ exports, arena }: { exports: Exports; arena: Arena }) {
 
 		const nodeLimit = Math.min(options.nodeLimit ?? 0, MAX_NODE_LIMIT);
 		const quiescence = options.quiescence ? 1 : 0;
-		const openingWindow = Math.max(0, Math.round(options.openingWindow ?? 0));
+		const openingMargin = Math.max(0, Math.round(options.opening?.margin ?? 0));
 		const openingMoves =
-			openingWindow > 0 ? (options.openingMoves ?? DEFAULT_OPENING_MOVES) : 0;
+			openingMargin > 0 ? (options.opening?.moves ?? DEFAULT_OPENING_MOVES) : 0;
 		if (
 			!exports.engine_search(
 				options.depth,
 				quiescence,
 				nodeLimit,
 				rngState ? 1 : 0,
-				openingWindow,
+				openingMargin,
 				openingMoves
 			)
 		) {

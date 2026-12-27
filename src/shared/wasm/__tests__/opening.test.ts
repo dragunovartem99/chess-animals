@@ -18,16 +18,20 @@ const MATERIAL = weightsFromRecord({
 	givesMate: 1,
 });
 
-function pick(fen: string, openingWindow?: number, seed = 1, openingMoves?: number) {
+function pick(fen: string, margin?: number, seed = 1, moves?: number) {
 	return engine.search({
 		fen,
 		weights: MATERIAL,
-		options: { depth: 1, quiescence: true, openingWindow, openingMoves },
+		options: {
+			depth: 1,
+			quiescence: true,
+			opening: margin === undefined ? undefined : { margin, moves },
+		},
 		rngState: seedState(seed),
 	});
 }
 
-describe("openingWindow", () => {
+describe("search.opening.margin", () => {
 	it("is off when zero or omitted and draws varied near-best moves above zero", () => {
 		const best = pick(INITIAL_FEN).score;
 		for (let seed = 1; seed <= 12; seed++) {
@@ -46,7 +50,7 @@ describe("openingWindow", () => {
 		expect(varied.size).toBeGreaterThan(3);
 	});
 
-	it("never plays a move outside the margin and stops after openingMoves", () => {
+	it("never plays a move outside the margin and stops after opening.moves", () => {
 		// Qxe5 drops the queen to dxe5, about nine pawns behind the best capture.
 		const hang = "4k3/8/3p4/4p3/8/8/8/3QK3 w - - 0 1";
 		const best = pick(hang).score;

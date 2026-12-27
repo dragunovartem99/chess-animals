@@ -138,11 +138,11 @@ point, because every feature is a difference between the sides; without it a bot
 would shuffle back into a position it had already drawn twice.
 
 Outside the opening window a move is always the argmax, the tie between equal moves broken by a
-shuffle of the root from xorshift128. A bot with `search.openingWindow` draws uniformly among root
-moves certified within that margin through `openingMoves` (default 10): `window.c` re-searches each
+shuffle of the root from xorshift128. A bot with `search.opening.margin` draws uniformly among root
+moves certified within that margin through `opening.moves` (default 10): `margin.c` re-searches each
 candidate with an open upper bound so only moves proven inside the margin qualify. A Stockfish
 monster honours the same option through `shared/monsters/pick.ts` (shared by the play-view engine
-and the arena's mover): during `openingMoves` it asks for at least eight MultiPV lines and draws
+and the arena's mover): during `opening.moves` it asks for at least eight MultiPV lines and draws
 uniformly among those within the margin in centipawns, then falls back to its own `lines` and
 `temperature`. The stream's state crosses every search and comes back advanced, so one stream runs
 through a whole game and it replays exactly from its seed.
@@ -180,9 +180,9 @@ worker.
 
 A second roster, `MONSTERS` beside `ROSTER`, of **Stockfish alone, softened**. A monster is a bot
 definition with no weights and `stockfish: { nodes, lines, temperature }`; of `search` only
-`openingWindow` / `openingMoves` reach it. Outside the window `createMonsterEngine` asks Stockfish
+`opening.margin` / `opening.moves` reach it. Outside the window `createMonsterEngine` asks Stockfish
 for its best `lines` moves (MultiPV) on `nodes` nodes and picks one, a line `d` centipawns behind
-the best weighted `exp(-d / temperature)`. Inside the shared `openingWindow: 12` (on all monsters and all animals but Dodo and Parrot) it
+the best weighted `exp(-d / temperature)`. Inside the shared `opening: { margin: 12 }` (on all monsters and all animals but Dodo and Parrot) it
 instead draws uniformly among the lines within that margin. Small slips are common and blunders rare, which reads
 as a person playing — a uniformly random move, the paper's dilution, hangs a queen out of the blue.
 The pick is drawn from a seeded stream of its own, so a game replays from its seed. The thirteen
