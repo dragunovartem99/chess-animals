@@ -5,8 +5,8 @@ export const ROBOT: Animal = {
 	tint: "#8a96a3",
 	definition: {
 		id: "robot",
-		search: { depth: 1 },
-		stockfish: { nodes: 1600, lines: 3, temperature: 4 },
+		search: { depth: 1, openingWindow: 12 },
+		stockfish: { nodes: 1600, lines: 1, temperature: 0 },
 		weights: {},
 	},
 };

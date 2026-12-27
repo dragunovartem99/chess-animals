@@ -7,7 +7,7 @@ export const LEMMING: Animal = {
 	tint: "#b07a4a",
 	definition: {
 		id: "lemming",
-		search: { depth: 1 },
+		search: { depth: 1, openingWindow: 12 },
 		weights: { offeredMaterial: 100 },
 	},
 };

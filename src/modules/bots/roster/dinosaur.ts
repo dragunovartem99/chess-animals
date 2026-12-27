@@ -5,8 +5,8 @@ export const DINOSAUR: Animal = {
 	tint: "#4f8a3c",
 	definition: {
 		id: "dinosaur",
-		search: { depth: 1 },
-		stockfish: { nodes: 2700, lines: 3, temperature: 2 },
+		search: { depth: 1, openingWindow: 12 },
+		stockfish: { nodes: 2700, lines: 1, temperature: 0 },
 		weights: {},
 	},
 };

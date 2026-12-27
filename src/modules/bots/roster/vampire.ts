@@ -5,7 +5,7 @@ export const VAMPIRE: Animal = {
 	tint: "#8b1e3f",
 	definition: {
 		id: "vampire",
-		search: { depth: 1 },
+		search: { depth: 1, openingWindow: 12 },
 		stockfish: { nodes: 5000, lines: 5, temperature: 24 },
 		weights: {},
 	},

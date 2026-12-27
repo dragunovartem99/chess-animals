@@ -100,19 +100,16 @@ replay one game — that is where a result's variety comes from.
 There is no softmax `temperature`: the one animal that used it did so only to weaken itself,
 which a weight says just as well without throwing evaluation away at random.
 
-Opening variety without blunders is `search.openingWindow` instead. The material-based animals
-that set it (all but the Parrot, whose mirror must stay exact) draw uniformly among root moves
-**proven** to score within 12 eval points (~0.12 pawn at classical material) of the best through
-fullmove 10 (`openingMoves`). Each candidate is re-searched on the fixed window `(best - window,
-+inf)`, where it either returns its exact score above the floor or fails low and is rejected —
-reusing a pass's fail-low score would admit a move whose upper bound only pretends to be close.
-Past the window's margin (a won piece, a mate, a strategic gap) nothing changes, and past
-`openingMoves` the bot is pure argmax again. Animals without a pawn-scale evaluation (Donkey, Dove,
-Dodo and friends) leave it off so their own scoring scale is never diluted. Stockfish monsters
-honour the same `openingWindow`/`openingMoves` pair in centipawns, drawing uniformly among at
-least eight MultiPV lines inside the margin while it lasts and keeping their `lines` and
-`temperature` afterwards. Dragon sets it to 15: its first moves spread over mainline openings,
-but past the window it stays the pure ceiling.
+Opening variety is one shared `search.openingWindow: 12` on 30 of the 32 bots, through the default
+`openingMoves` (fullmove 10). Dodo and Parrot are left off: a 12-point window draws Dodo away from
+its king walk (~90% of its king moves become pawn moves in measured games), and Parrot's job is
+to mirror the opponent's opening rather than vary its own. An engine animal draws uniformly among root moves **proven**
+to score within 12 eval points (~0.12 pawn at classical material) of the best: each candidate is
+re-searched on `(best - window, +inf)`, so a fail-low upper bound cannot pretend to be close.
+A Stockfish monster draws uniformly among at least eight MultiPV lines within 12 centipawns of the
+best. Outside the window an animal plays argmax and a monster returns to its own `lines` and
+`temperature` — the same settings they had before the window, so variety never costs a bot strength
+past move 10.
 
 Everything random comes from one seeded xorshift128, per game. A tournament replays exactly.
 
@@ -146,12 +143,10 @@ the animals' top (Tiger) so a player who outgrows them finds a monster already a
 animal roster is never moved to fit a ladder: each animal is an idea, not a strength setting.
 
 Inside the monsters the rungs sit evenly apart, read off a measured curve rather than an evenly
-spaced knob: temperature matters in ratios, not steps. The thirteen weakest differ in temperature
-alone. At the top the halving steps run Genie 8 → Robot 4 → Dinosaur 2 → Dragon 0, with Robot and
-Dinosaur narrowing to three lines so those small temperatures still pick mostly among near-equal
-lines, and Dragon keeping `lines: 1`, temperature zero and the largest node budget outside that
-narrow opening window — the ceiling never plays a diluted middlegame line. Stockfish past about 10 000 nodes gains nothing the arena can
-measure, which is why the top steps narrow the pick instead of buying more nodes.
+spaced knob: temperature matters in ratios, not steps. Temperature stops at zero, so the top three
+monsters (Robot, Dinosaur, Dragon) play one line and differ in how many nodes they see — and that
+too runs out: Stockfish past about 10 000 nodes gains nothing the arena can measure. During the
+opening all sixteen draw from the shared `openingWindow` instead.
 
 ## Buying speed instead of games
 

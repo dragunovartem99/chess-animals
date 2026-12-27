@@ -137,9 +137,9 @@ all score a flat zero before the position is evaluated. Zero is the honest price
 point, because every feature is a difference between the sides; without it a bot two queens up
 would shuffle back into a position it had already drawn twice.
 
-Outside the opening a move is always the argmax, the tie between equal moves broken by a shuffle
-of the root from xorshift128. A bot with `search.openingWindow` draws uniformly among root moves
-certified within that margin through `openingMoves` (default 10): `window.c` re-searches each
+Outside the opening window a move is always the argmax, the tie between equal moves broken by a
+shuffle of the root from xorshift128. A bot with `search.openingWindow` draws uniformly among root
+moves certified within that margin through `openingMoves` (default 10): `window.c` re-searches each
 candidate with an open upper bound so only moves proven inside the margin qualify. A Stockfish
 monster honours the same option through `shared/monsters/pick.ts` (shared by the play-view engine
 and the arena's mover): during `openingMoves` it asks for at least eight MultiPV lines and draws
@@ -179,15 +179,16 @@ worker.
 ### Monsters
 
 A second roster, `MONSTERS` beside `ROSTER`, of **Stockfish alone, softened**. A monster is a bot
-definition with no weights and `stockfish: { nodes, lines, temperature }`; its `search` is never
-read. On every move `createMonsterEngine` asks Stockfish for its best `lines` moves (MultiPV) on
-`nodes` nodes and picks one, a line `d` centipawns behind the best weighted `exp(-d / temperature)`.
-Small slips are common and blunders rare, which reads as a person playing — a uniformly random
-move, the paper's dilution, hangs a queen out of the blue. The pick is drawn from a seeded stream
-of its own, so a game replays from its seed. The thirteen weakest differ in temperature alone; at
-the top Genie (temperature 8) steps down to Robot (temperature 4, three lines), Dinosaur
-(temperature 2, three lines) and Dragon (one line, temperature 0 outside its 15-point opening
-window, largest node budget). Where each sits is set by [METHOD.md](./METHOD.md#two-rosters-overlapping).
+definition with no weights and `stockfish: { nodes, lines, temperature }`; of `search` only
+`openingWindow` / `openingMoves` reach it. Outside the window `createMonsterEngine` asks Stockfish
+for its best `lines` moves (MultiPV) on `nodes` nodes and picks one, a line `d` centipawns behind
+the best weighted `exp(-d / temperature)`. Inside the shared `openingWindow: 12` (on all monsters and all animals but Dodo and Parrot) it
+instead draws uniformly among the lines within that margin. Small slips are common and blunders rare, which reads
+as a person playing — a uniformly random move, the paper's dilution, hangs a queen out of the blue.
+The pick is drawn from a seeded stream of its own, so a game replays from its seed. The thirteen
+weakest differ in temperature alone; the top three (Robot, Dinosaur, Dragon) sit at temperature 0,
+`lines: 1`, and differ in node budget. Where each sits is set by
+[METHOD.md](./METHOD.md#two-rosters-overlapping).
 
 The engine is the animal engine with a `go` that asks Stockfish instead, so the play view cannot
 tell them apart; its answers are promises, because Stockfish is a process. In the browser the

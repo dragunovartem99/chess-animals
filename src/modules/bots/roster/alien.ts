@@ -5,7 +5,7 @@ export const ALIEN: Animal = {
 	tint: "#7ac74f",
 	definition: {
 		id: "alien",
-		search: { depth: 1 },
+		search: { depth: 1, openingWindow: 12 },
 		stockfish: { nodes: 5000, lines: 5, temperature: 83 },
 		weights: {},
 	},
