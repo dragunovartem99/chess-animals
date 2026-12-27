@@ -7,8 +7,8 @@ import type { GoSearch, Rng, UciCommand, UciResponse } from "../engine";
 import { fromUci, toUci } from "../engine/uci/moves";
 import { replay } from "../engine/uciMoves";
 import type { Replayed } from "../engine/uciMoves";
-import { pickLine } from "./lines";
 import { applyMonsterOption, describeMonsterOptions } from "./options";
+import { pickStockfishLine } from "./pick";
 import type { Stockfish } from "./stockfish";
 
 export type MonsterEngineState = {
@@ -46,8 +46,15 @@ async function pickMove({
 	await stockfish.init();
 	const { position, fen, moves } = game;
 	const nodes = command.limits.nodes ?? options.nodes;
-	const lines = await stockfish.lines({ fen, moves, nodes, lines: options.lines });
-	const line = pickLine({ lines, temperature: options.temperature, rng });
+	const line = await pickStockfishLine({
+		stockfish,
+		fen,
+		moves,
+		nodes,
+		options,
+		search: config.search,
+		rng,
+	});
 	const move = line && fromUci({ position, uci: line.move });
 
 	return move ? [{ type: "bestmove", move: toUci({ position, move }) }] : NULL_MOVE;

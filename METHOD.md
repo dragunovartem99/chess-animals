@@ -108,7 +108,11 @@ fullmove 10 (`openingMoves`). Each candidate is re-searched on the fixed window 
 reusing a pass's fail-low score would admit a move whose upper bound only pretends to be close.
 Past the window's margin (a won piece, a mate, a strategic gap) nothing changes, and past
 `openingMoves` the bot is pure argmax again. Animals without a pawn-scale evaluation (Donkey, Dove,
-Dodo and friends) leave it off so their own scoring scale is never diluted.
+Dodo and friends) leave it off so their own scoring scale is never diluted. Stockfish monsters
+honour the same `openingWindow`/`openingMoves` pair in centipawns, drawing uniformly among at
+least eight MultiPV lines inside the margin while it lasts and keeping their `lines` and
+`temperature` afterwards. Dragon sets it to 15: its first moves spread over mainline openings,
+but past the window it stays the pure ceiling.
 
 Everything random comes from one seeded xorshift128, per game. A tournament replays exactly.
 
@@ -145,8 +149,8 @@ Inside the monsters the rungs sit evenly apart, read off a measured curve rather
 spaced knob: temperature matters in ratios, not steps. The thirteen weakest differ in temperature
 alone. At the top the halving steps run Genie 8 → Robot 4 → Dinosaur 2 → Dragon 0, with Robot and
 Dinosaur narrowing to three lines so those small temperatures still pick mostly among near-equal
-lines, and Dragon alone keeping `lines: 1`, temperature zero and the largest node budget — the
-ceiling never plays a diluted line. Stockfish past about 10 000 nodes gains nothing the arena can
+lines, and Dragon keeping `lines: 1`, temperature zero and the largest node budget outside that
+narrow opening window — the ceiling never plays a diluted middlegame line. Stockfish past about 10 000 nodes gains nothing the arena can
 measure, which is why the top steps narrow the pick instead of buying more nodes.
 
 ## Buying speed instead of games

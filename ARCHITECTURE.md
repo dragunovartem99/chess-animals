@@ -140,9 +140,12 @@ would shuffle back into a position it had already drawn twice.
 Outside the opening a move is always the argmax, the tie between equal moves broken by a shuffle
 of the root from xorshift128. A bot with `search.openingWindow` draws uniformly among root moves
 certified within that margin through `openingMoves` (default 10): `window.c` re-searches each
-candidate with an open upper bound so only moves proven inside the margin qualify. The stream's
-state crosses every search and comes back advanced, so one stream runs through a whole game and it
-replays exactly from its seed.
+candidate with an open upper bound so only moves proven inside the margin qualify. A Stockfish
+monster honours the same option through `shared/monsters/pick.ts` (shared by the play-view engine
+and the arena's mover): during `openingMoves` it asks for at least eight MultiPV lines and draws
+uniformly among those within the margin in centipawns, then falls back to its own `lines` and
+`temperature`. The stream's state crosses every search and comes back advanced, so one stream runs
+through a whole game and it replays exactly from its seed.
 
 C17, `-O3 -flto`, clang-tidy and clang-format in `lint:check` and `format:check`, and the
 100-line rule per file. No allocation after init: move lists live on the stack, the undo record
@@ -183,8 +186,8 @@ Small slips are common and blunders rare, which reads as a person playing — a 
 move, the paper's dilution, hangs a queen out of the blue. The pick is drawn from a seeded stream
 of its own, so a game replays from its seed. The thirteen weakest differ in temperature alone; at
 the top Genie (temperature 8) steps down to Robot (temperature 4, three lines), Dinosaur
-(temperature 2, three lines) and Dragon (one line, temperature 0, largest node budget). Where each
-sits is set by [METHOD.md](./METHOD.md#two-rosters-overlapping).
+(temperature 2, three lines) and Dragon (one line, temperature 0 outside its 15-point opening
+window, largest node budget). Where each sits is set by [METHOD.md](./METHOD.md#two-rosters-overlapping).
 
 The engine is the animal engine with a `go` that asks Stockfish instead, so the play view cannot
 tell them apart; its answers are promises, because Stockfish is a process. In the browser the

@@ -1,3 +1,4 @@
+import { DEFAULT_OPENING_MOVES } from "../engine";
 import type { SearchOptions } from "../engine";
 import { FEATURE_COUNT } from "../eval";
 import type { FeatureVector, WeightVector } from "../eval";
@@ -47,7 +48,8 @@ function createSearch({ exports, arena }: { exports: Exports; arena: Arena }) {
 		const nodeLimit = Math.min(options.nodeLimit ?? 0, MAX_NODE_LIMIT);
 		const quiescence = options.quiescence ? 1 : 0;
 		const openingWindow = Math.max(0, Math.round(options.openingWindow ?? 0));
-		const openingMoves = openingWindow > 0 ? (options.openingMoves ?? 10) : 0;
+		const openingMoves =
+			openingWindow > 0 ? (options.openingMoves ?? DEFAULT_OPENING_MOVES) : 0;
 		if (
 			!exports.engine_search(
 				options.depth,

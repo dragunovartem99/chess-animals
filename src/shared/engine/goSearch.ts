@@ -3,6 +3,9 @@ import type { NormalMove } from "chessops/types";
 import type { WeightVector } from "../eval";
 import type { Replayed } from "./uciMoves";
 
+// Last fullmove `openingWindow` reaches when `openingMoves` is omitted.
+export const DEFAULT_OPENING_MOVES = 10;
+
 export type SearchOptions = {
 	depth: number;
 	// Extend past the last ply along captures, so the search does not stop in the middle of a
@@ -11,11 +14,11 @@ export type SearchOptions = {
 	// A ceiling on how much work one move may cost. Reaching it does not corrupt the result: the
 	// search plays the best move of the last depth it finished.
 	nodeLimit?: number;
-	// Opening variety without blunders: while `openingMoves` has not been passed, draw uniformly
-	// among root moves proven to score within this margin (in eval units, 20 ≈ a fifth of a pawn
-	// at classical material) of the best. 0 or omitted keeps pure argmax.
+	// Draw uniformly among moves within this margin (eval points / centipawns, both ~1/100 of a
+	// pawn) of the best through `openingMoves`. 0 or omitted keeps the bot's normal pick: argmax
+	// for the engine, `temperature` among `lines` for a Stockfish monster.
 	openingWindow?: number;
-	// Last fullmove number `openingWindow` applies to; defaults to 10 when the window is on.
+	// Last fullmove number `openingWindow` applies to; defaults to `DEFAULT_OPENING_MOVES`.
 	openingMoves?: number;
 };
 

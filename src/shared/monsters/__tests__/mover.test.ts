@@ -94,3 +94,16 @@ describe("createMover on a monster", () => {
 		await expect(move(request(cold))).rejects.toThrow("needs Stockfish");
 	});
 });
+
+describe("createMover openingWindow", () => {
+	it("honours search.openingWindow over Stockfish's own lines and temperature", async () => {
+		const { move, asked } = setup(LINES);
+		const found = await move({
+			...request(cold),
+			search: { depth: 1, openingWindow: 15 },
+		});
+
+		expect(asked[0]?.lines).toBe(8);
+		expect(found.move).toBeDefined();
+	});
+});

@@ -1,7 +1,8 @@
 export { type BestMove, createUciClient, type UciEngineClient, type UciTransport } from "./client";
 export { applyOption, describeOptions } from "./options";
 export { createLocalTransport, createWorkerTransport } from "./transports";
-export { type GoRequest, type GoResult, type GoSearch, type SearchOptions } from "./goSearch";
+export { DEFAULT_OPENING_MOVES } from "./goSearch";
+export type { GoRequest, GoResult, GoSearch, SearchOptions } from "./goSearch";
 export { createUciEngine } from "./uciEngine";
 export { createRng, type Rng, seedState } from "./rng";
 export {

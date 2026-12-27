@@ -2,7 +2,7 @@ import type { StockfishOptions } from "../bots";
 import { createRng } from "../engine";
 import type { GoRequest, GoResult, GoSearch } from "../engine";
 import { fromUci } from "../engine/uci/moves";
-import { pickLine } from "./lines";
+import { pickStockfishLine } from "./pick";
 import type { Stockfish } from "./stockfish";
 
 export type Mover = (request: GoRequest & { stockfish?: StockfishOptions }) => Promise<GoResult>;
@@ -24,14 +24,16 @@ export function createMover({
 
 		const { position, fen, moves } = request.game;
 		await stockfish.init();
-		const lines = await stockfish.lines({
+		const rng = createRng(request.rngState);
+		const line = await pickStockfishLine({
+			stockfish,
 			fen,
 			moves,
 			nodes: options.nodes,
-			lines: options.lines,
+			options,
+			search: request.search,
+			rng,
 		});
-		const rng = createRng(request.rngState);
-		const line = pickLine({ lines, temperature: options.temperature, rng });
 		const move = line ? fromUci({ position, uci: line.move }) : undefined;
 
 		return { move, score: line?.score ?? 0, rngState: rng.state() };
