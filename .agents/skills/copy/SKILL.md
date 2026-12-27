@@ -1,6 +1,6 @@
 ---
 name: copy
-description: Write or rewrite the player-facing text — bot names and descriptions in `src/locales/{en,ru}/bots.ts`, and the UI prose in `src/locales/{en,ru}/index.ts` (tagline, roster lead, placeholders). Use when adding an animal, retuning its voice, or the user asks for better wording anywhere on the site.
+description: "Write or rewrite bot names and descriptions in src/locales/{en,ru}/bots.ts and UI prose in src/locales/{en,ru}/index.ts. Use when adding an animal or retuning site wording."
 ---
 
 ## Voice

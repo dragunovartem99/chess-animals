@@ -1,6 +1,6 @@
 ---
 name: talk
-description: Write, rewrite or record what the animals say in the talk panel — `src/locales/{en,ru}/talk/<id>.ts` and their clips via `npm run voice` / `cli/voice/`, and the animals' voices via `voice:design` / `voice:keep`. Use when adding an animal's lines, retuning its personality, fixing a line, or recasting its voice.
+description: "Write, rewrite or record animal talk lines and voices in talk locales and cli/voice via npm run voice commands. Use when adding lines, retuning personality or recasting voice."
 ---
 
 ## Lines

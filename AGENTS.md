@@ -30,7 +30,7 @@ next in [PLAN.md](./PLAN.md).
 
 ## Locales
 
-- DO add UI strings to `locales/ru/` and `locales/en/` at once — a missing key is a type error, not a fallback
+- DO add UI strings to `src/locales/ru/` and `src/locales/en/` at once — a missing key is a type error, not a fallback
 - DO keep bot names and descriptions under `bot.<id>`, what a bot says under `talk.<id>.<remark>`, and feature labels under `feature.<key>`, so a new animal or heuristic is untranslatable-by-accident rather than silently English-only
 
 ## Tests
@@ -40,6 +40,11 @@ next in [PLAN.md](./PLAN.md).
 - DO extract pure decision logic out of I/O-heavy code so tests need no mocking
 - DO seed anything random and assert the sequence — a flaky engine test is worse than no test
 - DO keep the engine suite in seconds. It runs under ASan + UBSan at `-O1`, several times slower than `-O2`, so time an expensive test in an `-O2` scratch build under a short `timeout` before adding it. Order a test oracle's moves (it changes speed, never the result), keep minimax out of quiescence, and search each animal with its own settings — quiescence on weights it was never meant for prunes nothing
+
+## Skills and context
+
+- Project skills live in `.agents/skills/<name>/` and follow the `pi-skill-authoring` rules (`description` in English, single-line double-quoted; body in English)
+- Skill rules and budgets are checked by the single global checker `~/.pi/agent/scripts/context.sh check` — do not duplicate them in repo scripts or CI
 
 ## Commits
 
