@@ -24,6 +24,7 @@
 		"engine:bench": "make -sC engine bench",
 		"engine:corpus": "tsx cli/corpus.ts",
 		"engine:features": "tsx cli/featuresHeader.ts",
+		"flow": "flow",
 		"format": "oxfmt --write && make -sC engine format",
 		"format:check": "oxfmt --check && make -sC engine format-check",
 		"lint": "oxlint --fix && make -sC engine lint",
@@ -47,6 +48,7 @@
 		"vue-router": "^5.0.0"
 	},
 	"devDependencies": {
+		"@dragunovartem99/flow": "^1.0.0",
 		"@dragunovartem99/oxfmt-config": "^2.1.0",
 		"@dragunovartem99/oxlint-config": "^3.1.0",
 		"@fontsource-variable/inter": "^5.3.0",
