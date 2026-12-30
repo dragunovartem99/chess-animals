@@ -2,15 +2,16 @@
 	"session": "chess-animals",
 	"windows": [
 		{
-			"name": "editor",
-			"command": "nvim ."
-		},
-		{
 			"name": "dev",
 			"command": "npm run dev"
 		},
 		{
-			"name": "shell"
+			"name": "nvim",
+			"command": "nvim ."
+		},
+		{
+			"name": "pi",
+			"command": "pi"
 		}
 	]
 }
