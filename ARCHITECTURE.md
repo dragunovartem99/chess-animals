@@ -222,7 +222,8 @@ move is played, with no engine behind it, so the panel costs no download.
 - A hanging piece is remarked on when it is taken, never before, and no mate is announced: either
   would give it away.
 - Lines live in `talk.<id>.<remark>` in both locales, picked from a seeded stream: never the same
-  line twice running, and none more than twice a game.
+  line twice running, and each line at most once a game. Once every line for a remark is spent, a
+  bot stays quiet on it for the rest of that game.
 - A bot-vs-bot game pauses a seeded while before each move, talk or no talk, so it can be followed.
 
 Every line is recorded with ElevenLabs `eleven_v3` into `public/voice/{en,ru}/<id>/` by

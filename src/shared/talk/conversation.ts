@@ -19,12 +19,13 @@ export type LinesFor = (request: { id: string; remark: Remark }) => readonly str
 // top rather than push the move list down.
 export const KEPT = 2;
 
-// How often one line may come up in a game: a third time, a bot sounds like a recording. Once
-// every line of a remark is spent, the bot says nothing to it for the rest of the game.
-export const MAX_SAID = 2;
+// How often one line may come up in a game: once, and never a repeat within a game. Once every
+// line of a remark is spent, the bot says nothing to it for the rest of the game.
+export const MAX_SAID = 1;
 
-// Which of a bot's lines it says for a remark: never the one it said for that remark last, nor
-// one it has said `MAX_SAID` times this game.
+// Which of a bot's lines it says for a remark: never one it has already said `MAX_SAID` times
+// this game, and never the one it said for that remark last (which keeps a new game from opening
+// with the hello it ended the last one on).
 function lineFor({
 	id,
 	remark,

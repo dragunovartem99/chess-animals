@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createConversation, MAX_SAID } from "../conversation";
+import { createConversation } from "../conversation";
 import type { LinesFor } from "../conversation";
 import { REMARKS } from "../remark";
 
@@ -25,21 +25,23 @@ function checks({ conversation, times }: { conversation: Conversation; times: nu
 }
 
 describe("createConversation", () => {
-	it("says no line more than twice a game, then falls silent", () => {
+	it("says each line once a game, then falls silent", () => {
 		const conversation = createConversation({ linesFor, seed: () => "seed" });
-		const said = checks({ conversation, times: 8 });
+		const said = checks({ conversation, times: 6 });
 
-		expect(said).toEqual([0, 1, 0, 2, 1, 2, undefined, undefined]);
-		for (const index of [0, 1, 2])
-			expect(said.filter((one) => one === index)).toHaveLength(MAX_SAID);
+		expect(said.slice(0, 3).toSorted()).toEqual([0, 1, 2]);
+		expect(said.slice(3)).toEqual([undefined, undefined, undefined]);
 	});
 
-	it("has every line fresh again in a new game", () => {
+	it("has every line fresh again in a new game, without repeating the last one", () => {
 		const conversation = createConversation({ linesFor, seed: () => "seed" });
-		checks({ conversation, times: 3 * MAX_SAID });
+		const before = checks({ conversation, times: 4 });
+		expect(before.slice(3)).toEqual([undefined]);
 		conversation.begin();
 
-		expect(checks({ conversation, times: 1 })).not.toEqual([undefined]);
+		const after = checks({ conversation, times: 3 });
+		expect(after).toHaveLength(3);
+		expect(after).not.toContain(before.at(-1));
 	});
 
 	it("keeps no cooldown for a remark it had no line left to say", () => {
