@@ -10,14 +10,14 @@ import { publicFile } from "./paths";
 
 export type Job = Clip & { voice: string };
 
-// v3 acts the line and pauses at punctuation on its own, where v2 needed `<break>` tags. The best
-// mp3 the plan gives, since `level` re-encodes it.
+// v3 acts the line and pauses at punctuation on its own, where v2 needed `<break>` tags. Plans below
+// Creator cap downloads at 128k anyway, and `level` re-encodes every clip to 128k mono.
 const MODEL = "eleven_v3";
-const FORMAT = "mp3_44100_192";
+const FORMAT = "mp3_44100_128";
 // v3 takes only 0, 0.5 or 1: 0.5 is its "natural", steady enough without flattening the acting.
 const SETTINGS = { stability: 0.5, similarity_boost: 0.75 };
-// Five requests at once: the concurrency the account's plan allows.
-const AT_ONCE = 5;
+// Three requests at once: `maximum-concurrent-requests` on the account's plan.
+const AT_ONCE = 3;
 
 async function record(job: Job) {
 	const response = await eleven({
